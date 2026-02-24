@@ -1,0 +1,130 @@
+/*全局样式*/
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    background: rgba(24, 192, 220, 0.9); /* 半透明背景，增强高级感 */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0.5, 0.5, 0.5, 1);
+    width: 500px;
+    text-align: left;
+    transition: all 0.3s ease; /* 平滑切换动画 */
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #fff;
+    padding-left: 65px;
+}
+
+input {
+    width: 320px;
+    padding: 10px;
+    display: inline-block; /* 让输入框独占一行 */
+    margin-left: 0;
+    margin-bottom: 10px;
+    text-align: left;
+    border: 1px solid #4c4eaf;
+    border-radius: 5px;
+    background: rgb(244, 198, 7);
+    color: #8b09df;
+    transition: border 0.3s ease;
+}
+
+input:focus {
+    border: 1px solid #fff; /* 焦点发光效果 */
+    outline: none;
+    box-shadow: 0 0 5px #4CAF50;
+}
+
+button {
+    width: 340px;
+    padding: 10px;
+    background: #4CAF50; /* 绿色按钮 */
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease; /* 悬停效果 */
+    margin-bottom: 10px;
+}
+
+button:hover {
+    background: #388E3C; /* 渐变深绿 */
+    transform: scale(1.05); /* 轻微放大 */
+}
+
+
+    /* 圆点选择器样式 - 靠左对齐 */
+        .user-type-selector {
+            margin-bottom: 15px;
+            text-align: left; /* 左对齐 */
+            padding-left: 0; /* 移除左内边距 */
+        }
+
+        .user-type-selector span {
+            color: #fff;
+            margin: 0 25px 0 0; /* 只在右侧留间距 */
+            cursor: pointer;
+            position: relative;
+            padding-left: 25px; /* 为圆点留出空间 */
+        }
+
+        /* 圆点样式 */
+        .user-type-selector span::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            transition: all 0.3s ease;
+        }
+
+        /* 选中状态的圆点 */
+        .user-type-selector span.active::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #c019ed;
+        }
+
+a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    margin-top: 10px;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #79da12; /* 悬停变绿 */
+}
+
+/* 隐藏类，用于切换页面 */
+.hidden {
+    display: none;
+}
+
+/* 响应式设计 */
+@media (max-width: 400px) {
+    .container {
+        width: 90%;
+        padding: 20px;
+    }
+
+}

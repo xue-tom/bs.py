@@ -1,0 +1,175 @@
+{% extends 'user/page/index.html' %}
+{% load static %}
+{% block title %}我的订单页面{% endblock %}
+{% block css %}
+    <link href="{% static '/user/css/order.css' %}" rel="stylesheet">
+{% endblock %}
+{% block content %}
+
+<!-- 订单内容区域 -->
+<div class="order-section">
+    <div class="order-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>USER / ORDER 我的订单</div>
+            <div>
+                <a href="{% url 'to_personal' %}" class="text-white me-3"><i class="bi bi-arrow-left"></i> 返回个人中心</a>
+            </div>
+        </div>
+    </div>
+    <!-- 订单状态标签 -->
+    <div class="order-tabs">
+        <div class="order-tab {% if status == 'all' %}active {% endif %}" data-status="all">全部订单</div>
+        <div class="order-tab  {% if status == 'unpaid' %}active {% endif %}" data-status="unpaid">未支付</div>
+        <div class="order-tab {% if status == 'paid' %}active {% endif %}" data-status="paid">已支付</div>
+        <div class="order-tab {% if status == 'completed' %}active {% endif %}" data-status="completed">已完成</div>
+        <div class="order-tab {% if status == 'refunded' %}active {% endif %}" data-status="refunded">已退款</div>
+        <div class="order-tab {% if status == 'cancelled' %}active {% endif %}" data-status="cancelled">已取消</div>
+    </div>
+    {% if order_data %}
+        <!-- 订单列表 -->
+        <div class="order-list">
+        <!-- 订单1 -->
+        <table class="table order-table">
+            <thead>
+            <tr>
+                <th>订单编号</th>
+                <th>商品</th>
+                <th>价格</th>
+                <th>数量</th>
+                <th>总价</th>
+                <th>收货信息</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for data in order_data %}
+                <tr>
+                    <td>{{ data.order.order_no }}</td>
+                    <td>
+                        {% for item in data.items %}
+                            <div class="order-car mt-2">
+                                <img src="{{ item.car_image }}" alt="{{ item.car_name }}">
+                                <div>
+                                    <div>{{ item.car_name }}</div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </td>
+
+                    <td class="mt-2">
+                        {% for item in data.items %}
+                            ¥{{ item.price }}<br>
+                        {% endfor %}
+                    </td>
+                    <td>
+                        {% for item in data.items %}
+                            {{ item.buynumber }}<br>
+                        {% endfor %}
+                    </td>
+                    <td>
+                        ¥{{ data.order.total_price }}<br>
+                    </td>
+                    <td>{{ data.order.receiver_name }}({{ data.order.receiver_phone }})<br>{{ data.order.receiver_address }}
+                    </td>
+                    <td>
+                        <div class="order-actions">
+                            {% if data.order.status == 'paid' %}
+                                <button class="btn btn-secondary view-refund" data-order-id="{{ data.order.id }}">
+                                    申请退款
+                                </button>
+                            {% endif %}
+                            {% if data.order.status == 'unpaid' %}
+                                <button class="btn btn-info" onclick="PayNow({{ data.order.id }})">立即支付</button>
+                            {% endif %}
+                             {% if data.order.status == 'refunded'%}
+                               <button class="btn btn-secondary">已退款</button>
+                            {% endif %} 
+                              {% if data.order.status == 'completed'%}
+                               <button class="btn btn-warning">已完成 </button>
+                            {% endif %} 
+                             {% if data.order.status == 'cancelled'%}
+                               <button class="btn btn-danger">已取消</button>
+                            {% endif %} 
+                            {% if status != '' %}
+                                <button class="btn btn-success view-detail" onclick="check_order_detail({{ data.order.id }})">查看详情
+                                </button>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+        <div class="no-orders">
+            <i class="bi bi-cart-x"></i>
+            <p>暂无订单记录</p>
+            <a href="{% url 'to_car_info' %}" class="btn btn-primary">去逛逛</a>
+        </div>
+    {% endif %}
+
+    <div class="pagination-info d-flex justify-content-between align-items-center mb-3">
+        <div class="text-muted">
+            显示第 {{ order_page.start_index }} 到 {{ order_page.end_index }} 条订单，共 {{ order_page.paginator.count }} 条
+        </div>
+        <div class="page-of-pages">
+            第 {{ order_page.number }} 页，共 {{ order_page.paginator.num_pages }} 页
+        </div>
+    </div>
+
+    <!-- 分页控件 - Bootstrap样式 -->
+    <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-center">
+        <!-- 上一页 -->
+            {% if order_page.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?status={{ status }}&page={{ order_page.previous_page_number }}"
+                       aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+            {% endif %}
+
+            <!-- 页码 -->
+            {% for num in order_page.paginator.page_range %}
+                {% if order_page.number == num %}
+                    <li class="page-item active"><a class="page-link"
+                                                    href="?status={{ status }}&page={{ num }}">{{ num }}</a></li>
+                {% elif num > order_page.number|add:'-3' and num < order_page.number|add:'3' %}
+                    <!--add过滤器，将当前页码减去3-->
+                    <li class="page-item"><a class="page-link" href="?status={{ status }}&page={{ num }}">{{ num }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+        <!-- 下一页 -->
+        {% if order_page.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?status={{ status }}&page={{ order_page.next_page_number }}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+          {% else %} 
+             <li class="page-item disabled">
+                <a class="page-link" href="#" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+         {% endif %} 
+        </ul>
+    </nav>
+
+    </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'user/js/order.js' %}"></script>
+{% endblock %}

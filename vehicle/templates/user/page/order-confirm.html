@@ -1,0 +1,120 @@
+{% extends 'user/page/index.html' %}
+{% load static %}
+{% block title %}订单确认{% endblock %}
+{% block css %}
+    <link href="{% static '/user/css/order-confirm.css' %}" rel="stylesheet">
+{% endblock %}
+{% block content %}
+
+<!-- 订单确认内容 -->
+<div class="container cart-container">
+        <div class="row cart-breadcrumb">
+            <div>
+                CONFIRM / ORDER <span>确认下单</span>
+            </div>
+        </div>
+
+        <!-- 选择收货地址 -->
+        <h3 class="section-title">选择收货地址</h3>
+        <div class="address-container">
+            <div class="address-header">
+                <h4 class="mb-0">我的收货地址</h4>
+                <button class="btn btn-sm btn-outline-primary">
+                    <a href="{% url 'to_personal' %}?tab=address">去添加新地址</a>
+                </button>
+            </div>
+            <div class="address-list">
+                {% for addr in addresses %}
+                 {% if addr.isdefault %}
+                <div class="address-item selected">
+                    <div class="address-radio">
+                        <input type="radio" name="address" id="{{ addr.id }}"  value="{{ addr.id }}" {% if addr.isdefault %}checked {% endif %}>
+                    </div>
+                    <div class="address-details">
+                         <strong>收货人：</strong><span>{{ addr.name }}</span>
+                         <strong class="ms-3">电话：</strong><span>{{ addr.phone }}</span>
+                        <strong class="ms-3">地址：</strong><span> {{ addr.address }}</span>
+                    </div>
+                </div>
+                    {% else %}
+                    
+                 <div class="address-item">
+                    <div class="address-radio">
+                        <input type="radio" name="address" id="{{ addr.id }}" value="{{ addr.id }}"> 
+                    </div>
+                    <div class="address-details">
+                         <strong>收货人：</strong><span>{{ addr.name }}</span>
+                         <strong class="ms-3">电话：</strong><span>{{ addr.phone }}</span>
+                        <strong class="ms-3">地址：</strong><span> {{ addr.address }}</span>
+                    </div>
+                </div>
+                 {% endif %}
+                {% empty %}
+                <!-- 无地址时显示提示 -->
+                <div class="address-empty">请添加收货地址</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- 清单列表 -->
+        <h3 class="section-title">清单列表</h3>
+        <div class="product-list">
+            <div class="product-header">
+                <div>购买商品</div>
+                <div>价格</div>
+                <div>数量</div>
+                <div>总价</div>
+            </div>
+            {% for cart in cart_items %}
+            <div class="product-item">
+                <div class="product-info">
+                    <img src="{{ cart.picture }}" alt="{{ cart.goodname }}" class="product-image">
+                    <div>
+                        <div class="product-name">{{ cart.goodname }}</div>
+                    </div>
+                </div>
+                <div class="product-price">{{ cart.price }}RMB</div>
+                <div class="product-quantity">{{ cart.buynumber }}</div>
+                <div class="product-total">{{ cart.item_total }} RMB</div>
+            </div>
+             {% endfor %}
+        </div>
+      
+        <!-- 订单摘要 -->
+        <div class="summary-container">
+            <div class="summary-row summary-total">
+                <span>总价</span>
+                <span>{{ total_price | floatformat:2 }} RMB</span>
+            </div>
+            <!-- 隐藏购物车id，判断是立即购买 -->
+            <input type="hidden" class="cart-id" value="{{ cart_id }}">
+            
+            <button class="pay-btn">
+                <i class="bi bi-credit-card me-2"></i> 立即支付
+            </button>
+
+            <div class="mt-3 text-center text-muted" >
+                {% if cart_id %}
+                    <button class="recover-btn refund-cart" onclick="recover_car_info({{ cart_id }})">
+                     <a href="/vehicle/user/car_info/" class="refund-cart" > 返回汽车信息页面</a>
+                    </button>
+                {% else %}
+                    <button class="recover-btn">
+                     <a href="/vehicle/user/to_my_cart/" class="refund-cart"> 返回购物车</a>
+                    </button>
+                {% endif %} 
+            
+               <button class="temporarily_save-btn" onclick="Temporarilysave()">
+                <i class="bi bi-credit-card me-2" ></i> 暂时保存订单
+                </button>
+            </div>
+        </div>
+            <div class="mt-3 text-center text-muted">
+                <small>点击"立即支付"按钮，即表示您同意我们的购买条款和条件</small>
+            </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'user/js/order-confirm.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,93 @@
+.container-main {
+    max-width: 1200px;
+    margin: 30px auto 60px;
+    background: #fff;
+    box-shadow: 0 0 12px rgb(0 0 0 / 0.1);
+    border-radius: 6px;
+    padding: 20px 30px;
+}
+
+.sidebar {
+    border-right: 3px solid #ff8000;
+    min-height: 400px;
+}
+
+.sidebar .list-group-item {
+    color: #198754;
+    font-weight: 500;
+    border: none;
+    padding: 15px 20px;
+}
+
+.sidebar .list-group-item.active,
+.sidebar .list-group-item:hover {
+    background-color: #198754;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.address-card {
+    position: relative;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 16px 20px 20px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 3px 6px rgb(0 0 0 / 0.05);
+    background-color: white;
+}
+
+.address-card.default {
+    border-color: #198754;
+    box-shadow: 0 3px 8px rgb(25 135 84 / 0.3);
+}
+
+.address-card.default::before {
+    content: "默认地址";
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    background-color: #198754;
+    color: white;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+.address-info {
+    font-size: 16px;
+    color: #212529;
+}
+
+.address-info strong {
+    color: #198754;
+    margin-right: 8px;
+}
+
+.address-text {
+    margin: 8px 0 15px 0;
+    font-size: 14px;
+    color: #495057;
+}
+
+.address-actions {
+    text-align: right;
+}
+
+.address-actions button {
+    margin-left: 10px;
+    min-width: 70px;
+    font-size: 14px;
+}
+
+.btn-set-default {
+    border-color: #198754;
+    color: #198754;
+    background-color: transparent;
+}
+
+.btn-set-default:hover {
+    background-color: #198754;
+    color: white;
+}

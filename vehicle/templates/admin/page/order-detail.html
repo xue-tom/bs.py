@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>后台管理 - 汽车交易系统</title>
+    {% load static %}
+    <link href="{% static 'admin/css/admin.css' %}" rel="stylesheet">
+    <link href="{% static 'dist/css/bootstrap.min.css' %}" rel="stylesheet" crossorigin="anonymous">
+    <link href="{% static 'icons/font/bootstrap-icons.css' %}" rel="stylesheet">
+</head>
+<body>
+<!-- 顶部导航栏 -->
+<div class="container-fluid fixed-header">
+    <div class="container-content">
+        <div class="row">
+            <div class="col-md-3 offset-1 col-sm-1 logo-text">汽车交易系统 - 后台管理</div>
+            <div class="col-md-1 offset-6 col-sm-1"><a href="{% url 'to_index' %}" class="nav-link">返回首页</a></div>
+            <div class="col-md-1 col-sm-1"><a href="{% url 'user_logout' %}" class="nav-link">退出登录</a></div>
+        </div>
+    </div>
+</div>
+
+<!-- 主要内容区 -->
+<div class="container-fluid main-content">
+    <div class="row">
+        <!-- 侧边栏导航 -->
+        <div class="col-md-2 sidebar">
+                <div class="sidebar-menu mt-4">
+                    <ul class="list-unstyled">
+                        <!-- 首页 -->
+                        <li class="menu-item" data-target="home-dashboard">
+                            <a href="/vehicle/admin/index/?target=home-dashboard" class="menu-link">
+                                <i class="bi bi-house-fill me-2"></i>首页
+                            </a>
+                        </li>
+
+                        <!-- 用户管理 -->
+                        <li class="menu-item has-submenu" data-target="user-management-group">
+                            <a href="/vehicle/admin/index/?target=user-management" class="menu-link submenu-toggle">
+                                <i class="bi bi-people-fill me-2"></i>用户管理
+                                <i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item" data-target="user-management">
+                                    <a href="/vehicle/admin/index/?target=user-management" class="submenu-link">用户信息</a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <!-- 汽车信息管理 -->
+                        <li class="menu-item has-submenu" data-target="car-info-group">
+                            <a href="/vehicle/admin/index/?target=car-info-management" class="menu-link submenu-toggle">
+                                <i class="bi bi-car-front-fill me-2"></i>汽车信息管理
+                                <i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item" data-target="car-info-management">
+                                    <a href="/vehicle/admin/index/?target=car-info-management" class="submenu-link">汽车信息</a>
+                                </li>
+                                <li class="submenu-item" data-target="car-color-management">
+                                    <a href="/vehicle/admin/index/?target=car-color-management" class="submenu-link">汽车颜色</a>
+                                </li>
+                                <li class="submenu-item" data-target="car-type-management">
+                                    <a href="/vehicle/admin/index/?target=car-type-management" class="submenu-link">汽车类型</a>
+                                </li>
+                                <li class="submenu-item" data-target="car-brand-management">
+                                    <a href="/vehicle/admin/index/?target=car-brand-management" class="submenu-link">汽车品牌</a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <!-- 留言咨询管理-->
+                        <li class="menu-item has-submenu" data-target="user-consultation-group">
+                            <a href="/vehicle/admin/index/?target=user-consultation" class="menu-link submenu-toggle">
+                                <i class="bi bi-chat-left-heart-fill me-2"></i>留言咨询管理
+                                <i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item" data-target="user-consultation">
+                                    <a href="/vehicle/admin/index/?target=user-consultation" class="submenu-link">用户咨询</a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <!-- 订单管理 -->
+                        <li class="menu-item has-submenu active" data-target="order-management-group">
+                                <a href="/vehicle/admin/index/?target=order-management" class="menu-link submenu-toggle">
+                                    <i class="bi bi-bag-check-fill me-2"></i>订单管理
+                                    <i class="bi bi-chevron-down ms-auto"></i>
+                                </a>
+                                <ul class="submenu">
+                                    <li class="submenu-item active" data-target="order-management">
+                                        <a href="/vehicle/admin/index/?target=order-management" class="submenu-link">订单信息</a>
+                                    </li>
+                                </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+    
+        <!-- 右侧内容区域 -->
+        <div class="col-md-10 content-area">
+            <!-- 页面标题 -->
+            <div class="module-header">
+                <h3>订单详情</h3>
+                <a href="/vehicle/admin/index/?target=order-management" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> 返回订单列表
+                </a>
+            </div>
+            
+            <div class="card mt-3">
+                <div class="card-body">
+                    <!-- 订单基本信息 -->
+                    <h5 class="mb-3">订单信息</h5>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>订单编号</th>
+                            <td>{{ order.order_no }}</td>
+                            <th>下单时间</th>
+                            <td>{{ order.create_time|date:"Y-m-d H:i:s" }}</td>
+                        </tr>
+                        <tr>
+                            <th>订单状态</th>
+                            <td>
+                               {% if order.status == 'unpaid' %}
+                                    <span class="badge bg-info">待支付</span>
+                                {% elif order.status == 'paid' %}
+                                    <span class="badge bg-success">已支付</span>
+                                {% elif order.status == 'completed' %}
+                                    <span class="badge bg-warning">已完成</span>
+                                {% elif order.status == 'refunded' %}
+                                    <span class="badge bg-secondary">已退款</span>
+                                {% elif order.status == 'cancelled' %}
+                                    <span class="badge bg-danger">已取消</span>
+                               {% endif %}
+                            </td>
+                            <th>总金额</th>
+                            <td>¥{{ order.total_price }}</td>
+                        </tr>
+                    </table>
+
+                    <!-- 用户信息 -->
+                    <h5 class="mt-4 mb-3">用户信息</h5>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>用户ID</th>
+                            <td>{{ order.userid }}</td>
+                            <th>用户名</th>
+                            <td>{{ user.uname }}</td>
+                        </tr>
+                        <tr>
+                            <th>收货人</th>
+                            <td>{{ order.receiver_name }}</td>
+                            <th>联系电话</th>
+                            <td>{{ order.receiver_phone }}</td>
+                        </tr>
+                        <tr>
+                            <th>收货地址</th>
+                            <td colspan="3">{{ order.receiver_address }}</td>
+                        </tr>
+                    </table>
+
+                    <!-- 商品列表 -->
+                    <h5 class="mt-4 mb-3">商品信息</h5>
+                    <table class="table table-hover">
+                        <thead class="table-success">
+                            <tr>
+                                <th>汽车图片</th>
+                                <th>汽车名称</th>
+                                <th>单价</th>
+                                <th>数量</th>
+                                <th>小计</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for item in order_items %}
+                            <tr>
+                                <td><img src="{{ item.car_image }}" style="width:80px; height:60px;"></td>
+                                <td>{{ item.car_name }}</td>
+                                <td>¥{{ item.price }}</td>
+                                <td>{{ item.buynumber }}</td>
+                                <td>¥{{ item.total_price }}</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+
+                    <!-- 操作按钮 -->
+                    <div class="mt-4">
+                        {% if order.status == 'paid' %}
+                            <button class="btn btn-warning" onclick="order_completed({{ order.id }})">标记为已完成</button>
+                            <button class="btn btn-danger" onclick="order_refund({{ order.id }})" >进行退款</button>
+                        {% endif %}
+                        {% if order.status == 'unpaid' %}
+                            <button class="btn btn-danger" onclick="order_cancel({{ order.id }})">取消订单</button>
+                        {% endif %}
+                            <a href="/vehicle/admin/index/?target=order-management" class="btn btn-secondary">返回</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="{% static '/dist/js/bootstrap.bundle.min.js' %}" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="{% static 'user/js/common.js' %}"></script>
+<script src="{% static 'admin/js/order-detail.js' %}"></script>
+</body>
+</html>

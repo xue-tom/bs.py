@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}车辆交易系统{% endblock %}</title>
+    {% load static %}
+    <link href="{% static 'user/css/index.css' %}" rel="stylesheet">
+    <link href="{% static 'dist/css/bootstrap.min.css' %}" rel="stylesheet" crossorigin="anonymous"> <!--引用bootstrap-->
+    <link href="{% static 'icons/font/bootstrap-icons.css' %}" rel="stylesheet"><!--引用图标-->
+    {% block css %} {% endblock %}
+</head>
+<body>
+<!--页面头部 -->
+<div class="container-fluid fixed-header">
+    <div class="container-content">
+        <div class="row">
+        {% if request.session.role == 'admin' %}
+            <div class="col-md-2 offset-1 col-sm-1 logo-text">汽车交易系统</div>
+        {% else %}
+             <div class="col-md-3 offset-1 col-sm-1 logo-text">汽车交易系统</div>
+        {% endif %}
+            <div class="col-md-1 col-sm-1"><a href="{% url 'to_index' %}" class="nav-link">首页</a></div>
+            <div class="col-md-1 col-sm-1"><a href="{% url 'car_info' %}" class="nav-link">汽车信息</a></div>
+            <div class="col-md-1 col-sm-1"><a href="{% url 'car_info_compare' %}" class="nav-link">汽车对比</a></div>   
+            <div class="col-md-1 col-sm-1"><a href="{% url 'to_personal' %}" class="nav-link">个人中心</a></div>
+            <div class="col-md-1 col-sm-1"><a href="{% url 'to_my_cart' %}" class="nav-link">购物车</a></div>
+            <div class="col-md-1 col-sm-1 px-1">
+                <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#chatModal">留言咨询</a>
+            </div>
+            {% if request.session.role == 'admin' %}
+            <div class="col-md-1 col-sm-1"><a href="{% url 'admin_index' %}" class="nav-link">后台管理</a></div>
+            <div class="col-md-1 col-sm-1 offset-1"><a href="{% url 'user_logout' %}" class="nav-link">退出登陆</a></div>
+            {% else %}
+             <div class="col-md-1 offset-1 col-sm-1"><a href="{% url 'user_logout' %}" class="nav-link">退出登陆</a></div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% block content %}
+<!-- 轮播图展示区域 -->
+<div class="container-fluid d-flex justify-content-center mt-1 ">
+    <!--data-bs-ride="carousel" 启动自动播放；data-bs-interval 设置间隔（毫秒）；data-bs-pause="hover" 在悬停时暂停-->
+  <div id="carCarousel" class="carousel slide w-100" data-bs-ride="carousel" data-bs-interval="1500" data-bs-pause="hover">
+    <!-- 指示点 -->
+    <div class="carousel-indicators mb-0">
+      <button type="button" data-bs-target="#carCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1" style="background: #18e3bd;"></button>
+      <button type="button" data-bs-target="#carCarousel" data-bs-slide-to="1" aria-label="Slide 2" style="background: #18e3bd;"></button>
+      <button type="button" data-bs-target="#carCarousel" data-bs-slide-to="2" aria-label="Slide 3" style="background:  #18e3bd;"></button>
+    </div>
+    <div class="carousel-inner rounded-1 ">
+      <!-- 第一张轮播图 -->
+      <div class="carousel-item active position-relative">
+        <img src="/static/user/img/header/bao.jpg" class="d-block w-100 lun-img"  alt="Dream Car">
+        <div class="carousel-caption text-start" >
+          <h1 class="fw-bold" >发现你的梦想之车</h1>
+          <p class="mb-3 pp">上千款精选车辆，透明价格</p>
+          <a href="{% url 'car_info' %}" class="btn btn-success btn-lg px-4 py-2 fw-bold">浏览车辆</a>
+        </div>
+      </div>
+      <!-- 第二张轮播图 -->
+      <div class="carousel-item position-relative">
+        <img src="/static/user/img/header/lanbojili.jpg" class="d-block w-100 lun-img" alt="Super Car">
+        <div class="carousel-caption text-start" >
+          <h1 class="fw-bold" >超级跑车系列</h1>
+          <p class="mb-3 pp" >
+            感受风的速度，体验极致驾驶乐趣
+          </p>
+          <a href="{% url 'car_info' %}" class="btn btn-success btn-lg px-4 py-2 fw-bold">浏览车辆</a>
+        </div>
+      </div>
+     <!-- 第三张轮播图 -->
+         <div class="carousel-item position-relative">
+        <img src="/static/user/img/header/alphard1.jpg" class="d-block w-100 lun-img" alt="Super Car">
+        <div class="carousel-caption text-start" >
+          <h1 class="fw-bold" >商务车系列</h1>
+          <p class="mb-3 pp" >
+            智能科技，舒适驾驶
+          </p>
+          <a href="{% url 'car_info' %}" class="btn btn-success btn-lg px-4 py-2 fw-bold">浏览车辆</a>
+        </div>
+      </div>
+    </div>
+    <!-- 左右切换箭头 -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#carCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon j-top" aria-hidden="true"></span>
+      <span class="visually-hidden">上一张</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon j-top" aria-hidden="true"></span>
+      <span class="visually-hidden">下一张</span>
+    </button>
+  </div>
+</div>
+
+<!--搜索栏 -->
+<div class="container-fluid d-flex justify-content-center mt-3">
+    <form  method="post" class="d-flex w-50" action="{% url 'car_info' %}">
+        <input class="form-control me-3" type="search" placeholder="请输入车辆名称" aria-label="Search" name="cname">
+        <button class="btn btn-outline-success px-3 py-1 text-nowrap" type="submit">搜索</button><!--px-3：左右内边距（增加宽度）py-1：上下内边距（控制高度）text-nowrap：禁止文字换行 -->
+    </form>
+</div>
+
+<!-- 内容展示界面 -->
+<!-- 汽车推荐模块 -->
+<div class="container-fluid my-5">
+  <div class="section-title">
+    <h3 class="text-purple"><i class="bi bi-fire"></i>最新上架汽车推荐</h3>
+  </div>
+  <!-- 添加了约束容器和居中类 -->
+  <div class="cars-container mx-auto">
+    <div class="row g-4 justify-content-center">
+      {% for i in car_info|slice:":8" %} <!--slice 是过滤器，类似切片操作[:8]-->
+      <div class="col-md-3 col-sm-6 car-item">
+        <div class="card h-100 shadow-sm rounded-3 border">
+          <img src="{{ i.image }}" class="card-img-top rounded-top rei-img" alt="{{ i.car_name }}">
+          <div class="card-body">
+            <h5 class="card-title">{{ i.car_name }}</h5>
+            <p class="mb-1 text-muted">{{ i.release_year }}款</p>
+            <h5 class="text-success fw-bold">¥{{ i.price }}</h5>
+            <a href="{% url 'to_detail' i.id %}" class="btn btn-outline-success w-100">查看详情</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    
+    {% if car_info|length > 8 %}
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+              <a href="{% url 'car_info' %}" class="btn btn-outline-primary">查看更多信息</a>
+        </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+    
+<!-- 精品低价模块 -->
+<div class="container-fluid my-5">
+  <div class="section-title text-center">
+        <h3 class="title-rank"><i class="bi bi-trophy-fill"></i> 精品低价排行前10</h3>
+  </div>
+
+  <div class="list-container mx-auto">
+    {% for i in cars_price|slice:":10" %}
+    <div class="car-row">
+      <!-- 排名 -->
+      <div class="rank">{{ forloop.counter }}</div>
+
+      <!-- 图片 -->
+      <div class="car-img">
+        <img src="{{ i.image }}" alt="{{ i.car_name }}">
+      </div>
+
+      <!-- 车辆信息 -->
+      <div class="car-info">
+        <h5>{{ i.car_name }}</h5>
+        <p class="year">{{ i.release_year }}款</p>
+        <p >{{ i.color }}</p>
+      </div>
+
+      <!-- 右侧价格和按钮 -->
+      <div class="car-actions">
+        <div class="real-price">¥{{ i.price }}</div>
+        <a href="{% url 'to_detail' i.id %}" class="btn btn-outline-warning btn-sm">查看详情</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+    
+    
+{% endblock %}
+{% include 'user/page/chat_modal.html' %}
+
+<!--页脚 --> 
+<footer class="footer mt-10">
+    <div class="container-fluid ">
+        <div class="row color text-center ">
+            <div class="col-md-4  mb-4">
+                <h4>关于我们</h4>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;我们是一家以用户为中心的汽车交易平台，致力于为您提供专业、便捷、透明的一站式购车体验。我们都精选优质车型、公开透明的定价、专业的评估，帮助您高效、安全地完成购车。</p>
+            </div>
+            <div class="col-md-4  mb-4">
+                <h4>联系我们</h4>
+                <p><i class="bi bi-geo-alt-fill me-2"></i>张家界市永定区666路</p>
+                <p><i class="bi bi-telephone-fill me-2"></i> 400-888-8888</p>
+                <p><i class="bi bi-envelope-fill me-2"></i> ikun@163.com</p>
+            </div>
+            <div class="col-md-4 mb-4">
+                <h4>关注我们</h4>
+                <div>
+                    <a href="https://weixin.qq.com/"><i class="bi bi-wechat me-2"></i></a>
+                    <a href="https://weibo.com/"><i class="bi bi-sina-weibo me-2"></i></a>
+                    <a href="https://im.qq.com/index/"><i class="bi bi-tencent-qq me-2"></i></a>
+                    <a href="https://www.douyin.com/"><i class="bi bi-tiktok me-2"></i></a>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <p>© 2025 汽车交易系统 版权所有</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="{% static '/dist/js/bootstrap.bundle.min.js' %}" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="{% static 'user/js/common.js' %}"></script>
+{% block scripts %}
+{% endblock %}
+</body>
+</html>
