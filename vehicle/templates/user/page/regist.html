@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汽车交易系统 - 注册</title>
+    <link rel="stylesheet" href="/../static/user/css/login_regist.css/">
+</head>
+<body>
+<div style="background-image: url('/../static/user/img/regist.jpg'); background-size: cover;
+width: 100vw; height: 100vh;display: flex; justify-content: center; align-items: center;">
+    <div class="container">
+        <h2>汽车交易系统 - 注册</h2>
+        <form method="post" action="#" id="registForm">
+            <div>
+                 <input type="text" placeholder="用户名" onclick="check_onclick_uname();" onblur="check_onblur_uname()" required minlength="4" maxlength="9" autocomplete  id="uname" name="uname">
+                 <span id="unamespan"></span>
+            </div>
+            <div>
+                 <input type="email" placeholder="邮箱"  required   onclick="check_onclick_email()" onblur="check_onblur_email()"  name="email" id="email" autocomplete>
+                <span id="emailspan"></span>
+            </div>
+           <div>
+               <input type="password" placeholder="密码" required  onclick="check_onclick_upwd();" onblur="check_onblur_upwd();"  minlength="6" maxlength="12"  autofocus name="upwd" id="upwd">
+               <span id="upwdspan"></span>
+           </div>
+            <div>
+                <input type="password" placeholder="确认密码" required onclick="check_onclick_upwd2();" onblur="check_onblur_upwd2();"id="upwd2" name="upwd2">
+                <span id="upwdspan2"></span>
+            </div>
+            <button type="button" id="bt-register">注册</button>
+        </form>
+        <a href="/vehicle/user/to_login/">已有账号？返回登录</a>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+//用户名获取焦点时的提示
+function check_onclick_uname(){
+     var span =document.getElementById("unamespan")
+     span.innerHTML = "请输入4-9位用户名"
+     span.className = "msg-default"
+}
+
+ //用户名失去焦点时的提示
+ function check_onblur_uname(){
+     var uname =document.getElementById("uname").value
+     var span =document.getElementById("unamespan")
+     if(uname.length==0){
+         span.innerHTML = "用户名不能为空"
+         span.className = "msg-error"
+     }else  if(uname.length<4 || uname.length>9){
+         span.innerHTML = "需要4~9位名称"
+         span.className = "msg-error"
+     }else {
+         span.innerHTML = "用户名格式正确"
+         span.className = "msg-success"
+     }
+ }
+
+  //邮箱获取焦点时的提示
+ function  check_onclick_email(){
+    var span = document.getElementById("emailspan")
+     span.textContent = "请输入x@x.com邮箱"
+     span.className = "msg-default"
+ }
+
+//邮箱框失去焦点时的提示
+function check_onblur_email(){
+    //获取输入框的值并去除首尾空格
+    var email=document.getElementById("email").value.trim();
+    var span =document.getElementById("emailspan")
+    // 声明正则表达式
+    const emailReg = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (email.length==0){
+        span.textContent = "邮箱不能为空"
+        span.className = "msg-error"
+       // 用test()方法检验值是否符合正则
+    }else if (emailReg.test(email)){
+         span.textContent = "邮箱格式正确"
+         span.className = "msg-success"
+    }else {
+        span.textContent = "邮箱格式错误"
+        span.className = "msg-error"
+    }
+}
+
+ //密码框点击时的提示
+ function check_onclick_upwd(){
+     var span =document.getElementById("upwdspan")
+     span.innerHTML = "请输入6~12位密码"
+     span.className = "msg-default"
+}
+
+//密码框失去焦点时的提示
+ function check_onblur_upwd(){
+     var upwd =document.getElementById("upwd").value
+     var span =document.getElementById("upwdspan")
+     if(upwd.length==0){
+         span.innerHTML = "密码不能为空"
+         span.className = "msg-error"
+     }else  if(upwd.length<6 || upwd.length>12){
+         span.innerHTML = "长度不合格"
+         span.className = "msg-error"
+     }else {
+         span.innerHTML = "密码格式正确"
+         span.className = "msg-success"
+        }
+ }
+
+ //确认密码框点击时的提示
+ function check_onclick_upwd2(){
+     var span =document.getElementById("upwdspan2")
+     span.innerHTML = "请输入一致的密码"
+     span.className = "msg-default"
+}
+
+//确认密码框失去焦点时的提示
+ function check_onblur_upwd2(){
+     var upwd =document.getElementById("upwd").value
+     var upwd2 =document.getElementById("upwd2").value
+     var span =document.getElementById("upwdspan2")
+     if(upwd2.length==0){
+         span.innerHTML = "密码不能为空"
+         span.className = "msg-error"
+     }else  if(upwd!==upwd2){
+         span.innerHTML = "两次密码不一致"
+         span.className = "msg-error"
+     }else {
+         span.innerHTML = "确认正确"
+         span.className = "msg-success"
+        }
+ }
+
+//点击提交按钮
+$("#bt-register").click(function(){
+    // 每次提交清空错误提示
+    $("#unamespan, #upwdspan,#emailspan,#upwdspan2").text("").removeClass("msg-error");    
+    // 声明正则表达式，获取提交数据
+    const emailReg = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const uname = $("#uname").val().trim();
+    const email = $("#email").val().trim();
+    const upwd = $("#upwd").val().trim();
+    const upwd2 = $("#upwd2").val().trim();
+    
+    if (!uname || !upwd || !email || !upwd2) {
+            alert("请填写所有必填字段");
+            return;
+    }else if (uname.length < 4 || uname.length > 9) {
+            alert("用户名不合法")
+            return;
+    }else if(!(emailReg.test(email))){
+            alert("邮箱不合法")
+            return;
+    }else if(upwd.length < 6 || upwd.length > 12){
+            alert("密码不合法")
+            return;
+    }else if (upwd!==upwd2){
+            alert("两次密码不一样")
+            return;
+    }
+    
+    //收集表单数据
+    const user_data={
+        uname: uname,
+        email: email,
+        upwd: upwd,
+    }
+    $.ajax({
+        url:"/vehicle/user/regist/",
+        type:"POST",
+        data: user_data,
+        dataType:"json",    //期望 JSON 响应
+        success: function(response) {
+            if(response.success) {
+               alert(response.message);
+                // 成功后1秒跳转到登录页面
+                 setTimeout(() => {
+                    window.location.href = response.login_url ;
+                }, 1000);
+            } else {
+                alert("注册失败: " + response.message);
+            }
+        },
+        error: function() {
+            alert("请求失败，请重试");
+        }
+        });
+});
+
+
+</script>
+
+</body>
+</html>

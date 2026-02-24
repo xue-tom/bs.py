@@ -1,0 +1,36 @@
+{% load static %}
+<link href="{% static 'user/css/chat_modal.css' %}" rel="stylesheet">
+
+<div class="modal fade" id="chatModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <!-- 头部 -->
+            <div class="modal-header bg-white">
+                <h5 class="modal-title">留言咨询</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- 消息列表（flex-grow 填充） -->
+            <div id="chatMessages" class="chat-messages">
+                <!-- 首条固定客服欢迎语 -->
+                <div class="message-item support-message">
+                    <div class="message-sender">客服</div>
+                    <div class="message-content">您好！请问有什么可以帮助您的？</div>
+                </div>
+
+                <!-- 历史消息循环 -->
+                <div id="historyMessages"></div>
+            </div>
+
+            <!-- 固定底部输入框 -->
+            <div class="border-top p-2">
+                <div class="input-group">
+                    <input type="text" id="chatInput" class="form-control rounded-pill" placeholder="请输入消息...">
+                    <button class="btn btn-primary ms-2 rounded-pill" id="sendBtn">发送</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script src="{% static 'user/js/chat_modal.js' %}"></script>

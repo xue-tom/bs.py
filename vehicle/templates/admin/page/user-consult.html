@@ -1,0 +1,156 @@
+{% load static %}
+<style>
+    .table-fixed {
+    table-layout: fixed;
+    width: 100%;
+}
+.table-fixed td, .table-fixed th {
+    white-space: normal;  /* 允许换行 */
+    word-break: break-word; /* 长单词自动断行 */
+}
+
+</style>
+<!-- 咨询管理模块 -->
+<div id="user-consultation" class="management-module">
+    <div class="module-header">
+        <h3>用户咨询管理</h3>
+        <!--搜索栏 -->
+        <form method="get" class="d-flex w-50" action="{% url 'admin_index' %}">
+               <input type="hidden" name="target" value="user-consultation">
+               <input class="form-control me-3" type="search" placeholder="请输入咨询用户"  
+                 aria-label="Search" name="consult_user" value="{{ search_consult_user }}">  <!-- 回显搜索关键词 -->
+               <button class="btn btn-outline-success px-3 py-1 text-nowrap" type="submit">搜索</button>
+        </form>    
+    
+        <div class="filter-group">
+             <select class="form-select form-select-md" id="consult-status-filter">
+               <option value="all" {% if status2 == 'all'%}selected{% endif %}>全部</option>
+                <option value="unreplied" {% if status2 == 'unreplied'%}selected{% endif %}>未回复</option>
+                <option value="replied" {% if status2 == 'replied'%}selected{% endif %}>已回复</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <table class="table table-hover table-fixed">
+                <thead class="table-success">
+                    <tr>
+                        <th style="width: 8%;">ID</th>
+                        <th style="width: 12%;">用户</th>
+                        <th style="width: 25%;">咨询内容</th>
+                        <th style="width: 35%;">回复内容</th>
+                        <th style="width: 15%;">时间</th>
+                        <th style="width: 10%;">状态</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for msg in consult_messages %}
+                    <tr>
+                        <td>{{ msg.id }}</td>
+                        <td>{{ msg.user.uname }}</td>
+                        <td>{{ msg.ask }}</td>
+                        <td>{{ msg.reply|default:"未回复" }}</td>
+                        <td>{{ msg.addtime|date:"Y-m-d H:i:s" }}</td>
+                        <td>
+                            {% if msg.isreply %}
+                              <button class="btn btn-sm btn-success">
+                                已回
+                            </button>
+                            {% else %}
+                             <button class="btn btn-sm btn-outline-primary" onclick="openReplyModal('{{ msg.id }}', '{{ msg.ask|escapejs }}')">{#escapejs 是为了防止内容里有特殊字符时出错#}
+                                    回复
+                                 </button>
+                            {% endif %}
+                            <button class="btn btn-sm btn-danger" onclick="deleteConsult('{{ msg.id }}')">
+                                删除
+                            </button>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">暂无咨询信息</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+
+             <div class="pagination-info d-flex justify-content-between align-items-center mb-3">
+                  <div class="text-muted">
+                     显示第 {{ consult_messages.start_index }} 到 {{ consult_messages.end_index }} 条咨询，共 {{ consult_messages.paginator.count }} 条
+                  </div>
+                  <div class="page-of-pages">
+                     第 {{ consult_messages.number }} 页，共 {{ consult_messages.paginator.num_pages }} 页
+                  </div>
+             </div>        
+        
+            <!-- 分页 -->
+            <nav>
+                <ul class="pagination justify-content-center">
+                 <!-- 上一页 -->
+                {% if consult_messages.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?status2={{ status2 }}&consult_page={{ consult_messages.previous_page_number }}
+                        &target=user-consultation{% if search_consult_user %}&consult_user={{ search_consult_user }}{% endif %}">上一页</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled"><a class="page-link">上一页</a></li>
+                {% endif %}
+                <!-- 页码 -->
+                {% for num in consult_messages.paginator.page_range %}
+                    {% if consult_messages.number == num %}
+                        <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                    {% elif num > consult_messages.number|add:'-2' and num < consult_messages.number|add:'2' %}
+                        <li class="page-item">
+                            <a class="page-link" href="?status2={{ status2 }}&consult_page={{ num }}
+                            &target=user-consultation{% if search_consult_user %}&consult_user={{ search_consult_user }}{% endif %}">{{ num }}</a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+                <!-- 下一页 -->
+                {% if consult_messages.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?status2={{ status2 }}&consult_page={{ consult_messages.next_page_number }}
+                        &target=user-consultation{% if search_consult_user %}&consult_user={{ search_consult_user }}{% endif %}">下一页</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled"><a class="page-link">下一页</a></li>
+                {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+<!-- 回复模态框 -->
+<div class="modal fade" id="ReplyModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">回复用户咨询</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="replyForm">
+            <input type="hidden" id="consultId" name="consultId">
+            <div class="mb-3">
+                <label class="form-label">用户咨询内容</label>
+                <textarea class="form-control" id="consultContent" rows="3" readonly></textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">回复内容</label>
+                <textarea class="form-control" id="replyContent" name="replyContent" rows="4" required></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="submit" class="btn btn-primary">提交</button>
+            </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script src="{% static 'admin/js/user-consult.js' %}"></script>

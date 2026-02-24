@@ -1,0 +1,240 @@
+.cart-container {
+    background: rgba(216, 227, 227, 0.9);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 30px auto; /* 上下50px，左右自动居中 */
+    max-width: 1200px; /* 限制最大宽度 */
+}
+
+.cart-breadcrumb {
+    padding: 10px 0;
+    border-bottom: 1px solid #f6adad;
+    color: #4edfc5;
+    text-align: center; /* 添加居中文本 */
+}
+
+.section-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #055005;
+    margin: 20px 0 15px;
+    display: inline-block;
+}
+
+.address-container {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    padding: 10px;
+}
+
+.address-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+/*每个地址之间*/
+.address-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.address-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 2px solid #e5e7eb;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/*选择的加粗*/
+.address-item.selected {
+    border-width: 2px;
+}
+
+/* 美化单选按钮 */
+.address-radio input {
+    display: none;
+}
+
+.address-radio {
+    margin-right: 20px;
+}
+
+
+
+.product-list {
+    background: rgba(229, 246, 246, 0.9);
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.product-header {
+    display: grid;
+    grid-template-columns: 4fr 1.5fr 1.5fr 1.5fr;
+    padding: 15px 20px;
+    background-color: #f8f9fa;
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+}
+
+.product-item {
+    display: grid;
+    grid-template-columns: 4fr 1.5fr 1.5fr 1.5fr;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+}
+
+.product-info {
+    display: flex;
+    align-items: center;
+}
+
+.product-image {
+    width: 80px;
+    height: 60px;
+    border-radius: 5px;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.product-name {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.summary-container {
+    background: #cec0f3;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.summary-container .summary-total {
+    color: red;
+    font-size: 25px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #517330;
+}
+
+.pay-btn {
+    background: bisque;
+    color: #f19457;
+    font-weight: 600;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    width: 100%;
+    margin-top: 20px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.pay-btn:hover {
+      background: #daac78;
+    color: #c3520a;
+}
+
+.temporarily_save-btn{
+    width: 400px;
+    background: #3ebbf1;
+    color: #2106cc;
+    font-weight: 600;
+    padding: 12px 25px;
+     border-radius: 8px; /* 加圆角与支付按钮统一 */
+    border: none;
+    float: right;
+    cursor: pointer; /* 鼠标悬浮显手型 */
+}
+
+.recover-btn{
+    width: 700px;
+    background: rgba(246, 171, 131, 0.9);
+    color: #c514f6;
+    font-weight: 600;
+    padding: 12px 25px;
+     border-radius: 8px; /* 加圆角与支付按钮统一 */
+    border: none;
+    cursor: pointer; /* 鼠标悬浮显手型 */
+}
+
+.recover-btn:hover{
+     background: #fbb825;
+    color: #fff;
+}
+.temporarily_save-btn:hover {
+    background: #2a94c5;
+    color: #fff;
+}
+
+.address-item.selected {
+  border: 2px solid #28a745; /* 选中时显示绿色边框 */
+  background-color: #f0fff4; /* 选中时的背景色 */
+}
+
+/* 地址选择样式 */
+.address-item {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.address-item:hover {
+    border-color: #28a745;
+    background-color: #f8fff8;
+}
+
+.address-item.selected {
+    border-color: #28a745;
+    background-color: #f0fff0;
+    position: relative;
+}
+
+/* 自定义选中指示器 */
+.address-item.selected::after {
+    content: "✓";
+    position: absolute;
+    right: 15px;
+    color: #28a745;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+
+/* 隐藏原生radio样式 */
+.address-item input[type="radio"] {
+    visibility: hidden;
+    position: absolute;
+}
+
+/* 清除所有a标签的下划线 */
+a {
+    text-decoration: none;
+}
+
+/* 鼠标悬停时也不显示下划线 */
+a:hover {
+    text-decoration: none;
+}

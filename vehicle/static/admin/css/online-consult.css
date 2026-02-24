@@ -1,0 +1,112 @@
+ body {
+            font-family: Arial, "Microsoft YaHei", sans-serif;
+            background: #f5f5f5;
+        }
+
+        .container {
+            width: 1000px;
+            margin: 40px auto;
+            display: flex;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .user-list {
+            width: 280px;
+            border-right: 1px solid #ddd;
+            padding: 15px;
+        }
+
+        .chat-area {
+            flex: 1;
+            padding: 15px;
+        }
+
+        .user-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .user-item:hover {
+            background: #f0f7ff;
+        }
+
+        .user-item.active {
+            background: #e8f1ff;
+        }
+
+        #chat-box {
+            height: 420px;
+            border: 1px solid #ddd;
+            padding: 12px;
+            overflow-y: auto;
+            background: #fafafa;
+        }
+
+        .msg {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .msg-user {
+            text-align: left;
+        }
+
+        .msg-admin {
+            text-align: right;
+        }
+
+        .msg-content {
+            display: inline-block;
+            max-width: 70%;
+            padding: 8px 12px;
+            border-radius: 6px;
+            background: #eee;
+        }
+
+        .msg-admin .msg-content {
+            background: #e8f1ff;
+        }
+
+        .msg-time {
+            display: block;
+            font-size: 12px;
+            color: #999;
+            margin-top: 3px;
+        }
+
+        .send-box {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        #content {
+            flex: 1;
+            height: 38px;
+            padding: 0 10px;
+        }
+
+        button {
+            width: 90px;
+            background: #1677ff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        .clear-btn {
+            background: #ff4d4f;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .empty {
+            color: #999;
+            padding: 20px;
+            text-align: center;
+        }

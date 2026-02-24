@@ -1,0 +1,135 @@
+/* 订单页面专用样式 */
+.order-section {
+    margin: 30px auto;
+    max-width: 1200px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.order-header {
+    background: linear-gradient(90deg, #a328a7 0%, #20c997 100%);
+    color: white;
+    padding: 15px 20px;
+    font-size: 1.2rem;
+}
+
+.order-tabs {
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.order-tab {
+    padding: 15px 20px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.order-tab.active {
+    border-bottom-color: #28a745;
+    color: #28a745;
+    font-weight: 500;
+}
+
+.order-tab:hover:not(.active) {
+    color: #495057;
+    background-color: #f8f9fa;
+}
+
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.order-table td {
+    padding: 20px;
+    border-bottom: 1px solid #e9ecef;
+    vertical-align: middle;
+}
+
+/*收货地址长度*/
+/* 收货信息列自动换行并不挤压其他列 */
+.order-table td:nth-child(6) {
+    white-space: normal !important;
+    word-break: break-all; /* 长地址自动换行 */
+    max-width: 250px; /* 限制地址列最大宽度 */
+}
+
+.order-car {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.order-car img {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.order-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.order-actions .btn {
+    padding: 5px 12px;
+    font-size: 0.875rem;
+}
+
+/* 分页控件 */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+
+.no-orders {
+    text-align: center;
+    padding: 80px 20px;
+    background: white;
+    border-radius: 8px;
+}
+
+.no-orders i {
+    font-size: 5rem;
+    color: #4288cd;
+    margin-bottom: 20px;
+}
+
+.no-orders p {
+    font-size: 1.2rem;
+    color: #6f268e;
+    margin-bottom: 20px;
+}
+
+/* 分页样式 */
+.pagination {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.page-item.active .page-link {
+    background-color: #18e3bd;
+    border-color: #18e3bd;
+}
+
+.page-link {
+    color: #18e3bd;
+}
+
+.page-link:hover {
+    color: #18e3bd;
+}
+
+.pagination-info {
+    font-size: 14px;
+    color: #6c757d;
+    text-align: center;
+}

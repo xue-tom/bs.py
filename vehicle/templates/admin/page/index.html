@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>后台管理 - 汽车交易系统</title>
+    {% load static %}
+    <link href="{% static 'admin/css/admin.css' %}" rel="stylesheet">
+    <link href="{% static '/user/css/order.css' %}" rel="stylesheet">
+    <link href="{% static 'dist/css/bootstrap.min.css' %}" rel="stylesheet" crossorigin="anonymous">
+    <link href="{% static 'icons/font/bootstrap-icons.css' %}" rel="stylesheet">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="container-fluid fixed-header">
+        <div class="container-content">
+            <div class="row">
+                <div class="col-md-3 offset-1 col-sm-1 logo-text">汽车交易系统 - 后台管理</div>
+                <div class="col-md-1 offset-6 col-sm-1"><a href="{% url 'to_index' %}" class="nav-link">返回首页</a></div>
+                <div class="col-md-1 col-sm-1"><a href="{% url 'user_logout' %}" class="nav-link">退出登录</a></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主要内容区 -->
+    <div class="container-fluid main-content">
+        <div class="row">
+            <!-- 侧边栏导航 -->
+            <div class="col-md-2 sidebar">
+                <div class="sidebar-menu mt-4">
+                    <ul class="list-unstyled">
+                        <!-- 首页 -->
+                        <li class="menu-item" data-target="home-dashboard">
+                            <a href="#" class="menu-link">
+                                <i class="bi bi-house-fill me-2"></i>首页
+                            </a>
+                        </li>
+
+                        <!-- 用户管理 -->
+                        <li class="menu-item has-submenu" data-target="user-management-group">
+                            <a href="#" class="menu-link submenu-toggle">
+                                <i class="bi bi-people-fill me-2"></i>用户管理
+                                <i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item" data-target="user-management">
+                                    <a href="#" class="submenu-link">用户信息</a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <!-- 汽车信息管理 -->
+                        <li class="menu-item has-submenu" data-target="car-info-group">
+                            <a href="#" class="menu-link submenu-toggle">
+                                <i class="bi bi-car-front-fill me-2"></i>汽车信息管理
+                                <i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item" data-target="car-info-management">
+                                    <a href="#" class="submenu-link">汽车信息</a>
+                                </li>
+                                <li class="submenu-item" data-target="car-color-management">
+                                    <a href="#" class="submenu-link">汽车颜色</a>
+                                </li>
+                                <li class="submenu-item" data-target="car-type-management">
+                                    <a href="#" class="submenu-link">汽车类型</a>
+                                </li>
+                                <li class="submenu-item" data-target="car-brand-management">
+                                    <a href="#" class="submenu-link">汽车品牌</a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <!-- 留言咨询管理-->
+                        <li class="menu-item has-submenu" data-target="user-consultation-group">
+                            <a href="#" class="menu-link submenu-toggle">
+                                <i class="bi bi-chat-left-heart-fill me-2"></i>留言咨询管理
+                                <i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item" data-target="user-consultation">
+                                    <a href="#" class="submenu-link">用户咨询</a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'admin_online_consult' %}" class="submenu-link">
+                                     在线咨询管理
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                         <!-- 订单管理 -->
+                        <li class="menu-item has-submenu" data-target="order-management-group">
+                                <a href="#" class="menu-link submenu-toggle">
+                                    <i class="bi bi-bag-check-fill me-2"></i>订单管理
+                                    <i class="bi bi-chevron-down ms-auto"></i>
+                                </a>
+                                <ul class="submenu">
+                                    <li class="submenu-item" data-target="order-management">
+                                        <a href="#" class="submenu-link">订单信息</a>
+                                    </li>
+                                </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 管理内容区 -->
+            <div class="col-md-10 content-area">
+                <!-- 首页模块 -->
+                <div id="home-dashboard" class="management-module">
+                    <div class="module-header">
+                        <h3>系统总览</h3>
+                    </div>
+
+                    <!-- 数据统计卡片 -->
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="card text-center shadow-sm">
+                                <div class="card-body">
+                                    <i class="bi bi-people-fill fs-1 text-primary"></i>
+                                    <h5 class="mt-2">用户总数</h5>
+                                    <h2>{{ total_users }}</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="card text-center shadow-sm">
+                                <div class="card-body">
+                                    <i class="bi bi-bag-check-fill fs-1 text-success"></i>
+                                    <h5 class="mt-2">订单总数</h5>
+                                    <h2>{{ total_orders }}</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="card text-center shadow-sm">
+                                <div class="card-body">
+                                    <i class="bi bi-car-front-fill fs-1 text-warning"></i>
+                                    <h5 class="mt-2">汽车总数</h5>
+                                    <h2>{{ total_cars }}</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="card text-center shadow-sm">
+                                <div class="card-body">
+                                    <i class="bi bi-building fs-1 text-danger"></i>
+                                    <h5 class="mt-2">品牌总数</h5>
+                                    <h2>{{ total_brands }}</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 数据图表 -->
+                    <div class="card mt-4 shadow-sm">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">订单状态分布</h5>
+                            <img src="{% url 'admin_chart' %}" alt="订单状态统计图">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 用户管理模块 -->
+                <div id="user-management" class="management-module">
+                    <div class="module-header">
+                        <h3>用户管理</h3>
+                        <!--搜索栏 -->
+                        <form method="get" class="d-flex w-50" action="{% url 'admin_index' %}">
+                            <input type="hidden" name="target" value="user-management">
+                            <input class="form-control me-3" type="search" placeholder="请输入用户名称"  
+                                   aria-label="Search" name="uname" value="{{ search_uname }}">  <!-- 回显搜索关键词 -->
+                            <button class="btn btn-outline-success px-3 py-1 text-nowrap" type="submit">搜索</button>
+                        </form>
+                        
+                        <button class="btn btn-success" id="add-user-btn">
+                            <i class="bi bi-plus-circle me-1"></i>添加用户
+                        </button>
+                    </div>
+                    
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <table class="table table-hover">
+                                <thead class="table-success">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>用户名</th>
+                                        <th>邮箱</th>
+                                        <th>性别</th>
+                                        <th>注册时间</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% for us in users %}
+                                    <tr>
+                                        <td>{{ us.id }}</td>
+                                        <td>{{ us.uname }}<br>{% if us.role %}(超级用户){% endif %}</td>
+                                        <td>{{ us.email }}</td>
+                                        <td>{{us.gender}}</td>
+                                        <td>{{us.addtime|date:"Y/m/d"}}</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary"  onclick="edit_user({{ us.id }})"><i class="bi bi-pencil"></i></button>
+                                            <button class="btn btn-sm btn-outline-danger" onclick="delete_user({{ us.id }})"><i class="bi bi-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                 {% empty %}
+                                    <!-- 当当前页无数据时显示 -->
+                                    <tr>
+                                        <td colspan="6" class="text-center">暂无用户数据</td>
+                                    </tr>
+                                  {% endfor %}
+                                </tbody>
+                            </table>
+                        
+                        <div class="pagination-info d-flex justify-content-between align-items-center mb-3">
+                            <div class="text-muted">
+                                显示第 {{ users.start_index }} 到 {{ users.end_index }} 条用户信息，共 {{ users.paginator.count }} 条
+                            </div>
+                            <div class="page-of-pages">
+                                第 {{ users.number }} 页，共 {{ users.paginator.num_pages }} 页
+                            </div>
+                        </div>
+                        
+                            <!-- 分页 -->
+                            <nav class="mt-3">
+                                <ul class="pagination justify-content-center">
+                                    <!-- 上一页 -->
+                                    {% if users.has_previous %}
+                                        <li class="page-item"><a class="page-link"  href="?page={{ users.previous_page_number }}&target=user-management{% if search_uname %}&uname={{ search_uname }}{% endif %}">上一页</a>
+                                        </li>
+                                    {% else %}
+                                        <li class="page-item disabled"><a class="page-link" href="#">上一页</a></li>
+                                    {% endif %}
+
+                                    <!-- 页码 -->
+                                    {% for num in users.paginator.page_range %}
+                                        {% if users.number == num %}
+                                            <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                                        {% elif num > users.number|add:'-2' and num < users.number|add:'2' %}
+                                            <li class="page-item"><a class="page-link"  href="?page={{ num }}&target=user-management{% if search_uname %}&uname={{ search_uname }}{% endif %}">{{ num }}</a></li>
+                                        {% endif %}
+                                    {% endfor %}
+                                    <!-- 下一页 -->
+                                    {% if users.has_next %}
+                                        <li class="page-item"><a class="page-link"  href="?page={{ users.next_page_number }}&target=user-management{% if search_uname %}&uname={{ search_uname }}{% endif %}">下一页</a>
+                                        </li>
+                                    {% else %}
+                                        <li class="page-item disabled"><a class="page-link" href="#">下一页</a></li>
+                                    {% endif %}
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 咨询管理模块 -->
+                {% include 'admin/page/user-consult.html' %}
+            
+                <!-- 汽车信息管理模块 -->
+                <div id="car-info-management" class="management-module ">
+                    <div class="module-header">
+                        <h3>汽车信息管理</h3>
+                         <!--搜索栏 -->
+                        <form method="get" class="d-flex w-50" action="{% url 'admin_index' %}">
+                            <input type="hidden" name="target" value="car-info-management">
+                            <input class="form-control me-3" type="search" placeholder="请输入汽车名称"  
+                                   aria-label="Search" name="car_name" value="{{ search_car_name }}">  <!-- 回显搜索关键词 -->
+                            <button class="btn btn-outline-success px-3 py-1 text-nowrap" type="submit">搜索</button>
+                        </form>
+                        
+                        <button class="btn btn-success" id="add-car-btn">
+                            <a href="/vehicle/admin/to_add_car_info/" style="text-decoration: none;"><i class="bi bi-plus-circle me-1"></i>添加汽车</a>
+                        </button>
+                    </div>
+                    
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <table class="table table-hover">
+                                <thead class="table-success">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>汽车图片</th>
+                                        <th>汽车名称</th>
+                                        <th>年份</th>
+                                        <th>价格</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% for car in car_info %}
+                                    <tr>
+                                        <td>{{ car.id }}</td>
+                                        <td><img src="{{ car.image }}" class="car-thumb" alt="{{ car.car_name }}汽车图片"></td>
+                                        <td>{{ car.car_name }}</td>
+                                        <td>{{ car.release_year }}</td>
+                                        <td>¥{{ car.price }}</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary" onclick="edit_car_info({{ car.id }})"><i class="bi bi-pencil"></i></button>
+                                            <button class="btn btn-sm btn-outline-danger" onclick="delete_car_info({{ car.id }})"><i class="bi bi-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                  
+                         <div class="pagination-info d-flex justify-content-between align-items-center mb-3">
+                            <div class="text-muted">
+                                显示第 {{ car_info.start_index }} 到 {{ car_info.end_index }} 条汽车信息，共 {{ car_info.paginator.count }} 条
+                            </div>
+                            <div class="page-of-pages">
+                                第 {{ car_info.number }} 页，共 {{ car_info.paginator.num_pages }} 页
+                            </div>
+                        </div>      
+                        
+                        <!-- 分页控件 -->
+                        <nav class="mt-3">
+                            <ul class="pagination justify-content-center">
+                                <!-- 上一页 -->
+                                {% if car_info.has_previous %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?car_page={{ car_info.previous_page_number }}&target=car-info-management{% if search_car_uname %}&car_uname={{ search_car_uname }}{% endif %}">上一页</a>
+                                    </li>
+                                {% else %}
+                                    <li class="page-item disabled">
+                                        <a class="page-link" href="#">上一页</a>
+                                    </li>
+                                {% endif %}
+            
+                                <!-- 页码 -->
+                                {% for num in car_info.paginator.page_range %}
+                                    {% if car_info.number == num %}
+                                        <li class="page-item active">
+                                            <a class="page-link" href="#">{{ num }}</a>
+                                        </li>
+                                    {% elif num > car_info.number|add:'-2' and num < car_info.number|add:'2' %}
+                                        <li class="page-item">
+                                            <a class="page-link" href="?car_page={{ num }}&target=car-info-management{% if search_car_uname %}&car_uname={{ search_car_uname }}{% endif %}">{{ num }}</a>
+                                        </li>
+                                    {% endif %}
+                                {% endfor %}
+            
+                                <!-- 下一页 -->
+                                {% if car_info.has_next %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="?car_page={{ car_info.next_page_number }}&target=car-info-management{% if search_car_uname %}&car_uname={{ search_car_uname }}{% endif %}">下一页</a>
+                                    </li>
+                                {% else %}
+                                    <li class="page-item disabled">
+                                        <a class="page-link" href="#">下一页</a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- 汽车颜色管理模块 -->
+                <div id="car-color-management" class="management-module">
+                    <div class="module-header">
+                        <h3>汽车颜色管理</h3>
+                        <!--搜索栏 -->
+                        <form method="get" class="d-flex w-50" action="{% url 'admin_index' %}">
+                            <input type="hidden" name="target" value="car-color-management">
+                            <input class="form-control me-3" type="search" placeholder="请输入汽车颜色"  
+                                   aria-label="Search" name="car_color" value="{{ search_car_color }}">  <!-- 回显搜索关键词 -->
+                            <button class="btn btn-outline-success px-3 py-1 text-nowrap" type="submit">搜索</button>
+                        </form>
+                        
+                        <button class="btn btn-success" id="add-color-btn" data-bs-toggle="modal" data-bs-target="#ColorModal">
+                            <i class="bi bi-plus-circle me-1"></i>添加颜色
+                        </button>
+                    </div>
+                    
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <table class="table table-hover">
+                                <thead class="table-success">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>颜色名称</th>
+                                        <th>添加时间</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                 {% for co in color %}
+                                    <tr>
+                                        <td>{{ co.id }}</td>
+                                        <td>{{ co.color }}</td>
+                                        <td>{{ co.addtime|date:"Y/m/d" }}</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary" onclick="edit_color({{ co.id }},'{{ co.color }}')"><i class="bi bi-pencil"></i></button>
+                                            <button class="btn btn-sm btn-outline-danger" onclick="delete_color({{ co.id }})"><i class="bi bi-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                 {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 汽车类型管理模块 -->
+                <div id="car-type-management" class="management-module">
+                    <div class="module-header">
+                        <h3>汽车类型管理</h3>
+                       <!--搜索栏 -->
+                        <form method="get" class="d-flex w-50" action="{% url 'admin_index' %}">
+                            <input type="hidden" name="target" value="car-type-management">
+                            <input class="form-control me-3" type="search" placeholder="请输入汽车类型"  
+                                   aria-label="Search" name="car_type" value="{{ search_car_type }}">  <!-- 回显搜索关键词 -->
+                            <button class="btn btn-outline-success px-3 py-1 text-nowrap" type="submit">搜索</button>
+                        </form>
+                        
+                        <button class="btn btn-success" id="add-type-btn" data-bs-toggle="modal" data-bs-target="#CategoryModal">
+                            <i class="bi bi-plus-circle me-1"></i>添加类型
+                        </button>
+                    </div>
+                    
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <table class="table table-hover">
+                                <thead class="table-success">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>类型名称</th>
+                                        <th>添加时间</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% for ca in category %}
+                                    <tr>
+                                        <td>{{ ca.id }}</td>
+                                        <td>{{ ca.category }}</td>
+                                        <td>{{ ca.addtime|date:"Y/m/d" }}</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary" onclick="edit_category({{ ca.id }},'{{ ca.category }}')"><i class="bi bi-pencil"></i></button>
+                                            <button class="btn btn-sm btn-outline-danger" onclick="delete_category({{ ca.id }})"><i class="bi bi-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- 汽车品牌管理模块-->
+                <div id="car-brand-management" class="management-module">
+                    <div class="module-header">
+                        <h3>品牌管理</h3>
+                         <!--搜索栏 -->
+                        <form method="get" class="d-flex w-50" action="{% url 'admin_index' %}">
+                            <input type="hidden" name="target" value="car-brand-management">
+                            <input class="form-control me-3" type="search" placeholder="请输入汽车品牌"  
+                                   aria-label="Search" name="car_brand" value="{{ search_car_brand }}">  <!-- 回显搜索关键词 -->
+                            <button class="btn btn-outline-success px-3 py-1 text-nowrap" type="submit">搜索</button>
+                        </form>
+                        
+                        <button class="btn btn-success" id="add-brand-btn" data-bs-toggle="modal" data-bs-target="#BrandModal">
+                            <i class="bi bi-plus-circle me-1"></i>添加品牌
+                        </button>
+                    </div>
+                    
+                    <div class="card mt-3">
+                            <div class="card-body">
+                                <table class="table table-hover">
+                                    <thead class="table-success">
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>品牌名称</th>
+                                            <th>添加时间</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                
+                                    <tbody>
+                                    {% for br in brand %}
+                                        <tr>
+                                            <td>{{ br.id }}</td>
+                                            <td>{{ br.brand }}</td>
+                                            <td>{{ br.addtime|date:"Y/m/d" }}</td>
+                                            <td>
+                                                <button class="btn btn-sm btn-outline-primary" onclick="edit_brand({{ br.id }},'{{ br.brand }}')"><i class="bi bi-pencil"></i></button>
+                                                <button class="btn btn-sm btn-outline-danger" onclick="delete_brand({{ br.id }})"><i class="bi bi-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+            
+                <!-- 订单管理模块 -->
+                <div id="order-management" class="management-module">
+                    <div class="module-header">
+                        <h3>订单管理</h3>
+                         <!--搜索栏 -->
+                        <form method="get" class="d-flex w-50" action="{% url 'admin_index' %}">
+                            <input type="hidden" name="target" value="order-management">
+                            <input class="form-control me-3" type="search" placeholder="请输入订单号"  
+                                   aria-label="Search" name="order_no" value="{{ search_order_no }}">  <!-- 回显搜索关键词 -->
+                            <button class="btn btn-outline-success px-3 py-1 text-nowrap" type="submit">搜索</button>
+                        </form>
+                    
+                        <div class="filter-group">
+                            <select class="form-select form-select-md" id="order-status-filter">
+                                <option value="all" {% if status == 'all'%}selected{% endif %} >全部状态</option>
+                                <option value="unpaid" {% if status == 'unpaid'%}selected{% endif %}>待处理</option>
+                                <option value="paid" {% if status == 'paid' %}selected{% endif %}>已支付</option>
+                                <option value="refunded" {% if status == 'refunded' %}selected{% endif %}>已退款</option>
+                                <option value="cancelled" {% if status == 'cancelled' %}selected{% endif %}>已取消</option>
+                                <option value="completed" {% if status == 'completed' %}selected{% endif %}>已完成</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <table class="table table-hover">
+                                <thead class="table-success">
+                                    <tr>
+                                        <th>订单编号</th>
+                                        <th>收货用户</th>
+                                        <th>汽车</th>
+                                        <th>订单日期</th>
+                                        <th>金额</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="order-table">
+                                {% for date in order_date %}
+                                    <tr>
+                                        <td>{{ date.order.order_no }}</td>
+                                        <td>{{ date.order.receiver_name}} </td>
+                                        <td>
+                                            {% for item in date.items %}
+                                            	<div class="order-car mt-2">
+                                                <div>
+                                                     <img src="{{ item.car_image }}" alt="{{ item.car_name }}">
+                                                </div>
+                                                 <div>{{ item.car_name }}</div>
+                                                </div>
+                                            {% endfor %}
+                                        </td>
+                                        <td>{{ date.order.create_time|date:"Y-m-d H:i:s"}}</td>
+                                        <td>¥{{ date.order.total_price }}</td>
+                                        {% if date.order.status == "paid"  %}
+                                            <td><span class="badge bg-success">已支付</span></td>
+                                        {% endif %}
+                                         {% if date.order.status == "refunded"  %}
+                                            <td><span class="badge bg-secondary">已退款</span></td>
+                                        {% endif %}
+                                        {% if date.order.status == "completed"  %}
+                                            <td><span class="badge bg-warning">已完成</span></td>
+                                        {% endif %}
+                                        {% if date.order.status == "unpaid"  %}
+                                            <td><span class="badge bg-info">待支付</span></td>
+                                        {% endif %}
+                                        {% if date.order.status == "cancelled"  %}
+                                            <td><span class="badge bg-danger">已取消</span></td>
+                                        {% endif %}
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary" onclick="check_order_detail({{ date.order.id }})"><i class="bi bi-eye"></i></button>
+                                            {% if date.order.status == "paid"  %}
+                                              <button class="btn btn-sm btn-secondary" onclick="order_refund({{date.order.id}})">
+                                                退款
+                                             </button>
+                                            {% else %}
+                                            <button class="btn btn-sm btn-outline-danger" onclick="order_delete({{date.order.id}})"><i class="bi bi-trash"></i></button>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                   {% endfor %}
+                                </tbody>
+                            </table>
+                           {% if not order_date %}
+                                <div class="no-orders">
+                                    <i class="bi bi-cart-x"></i>
+                                    <p>暂无该状态订单记录</p>
+                                </div>
+                           {% endif %} 
+                        
+                            <div class="pagination-info d-flex justify-content-between align-items-center mb-3">
+                                <div class="text-muted">
+                                    显示第 {{ order_page.start_index }} 到 {{ order_page.end_index }} 条订单，共 {{ order_page.paginator.count }} 条
+                                </div>
+                                <div class="page-of-pages">
+                                    第 {{ order_page.number }} 页，共 {{ order_page.paginator.num_pages }} 页
+                                </div>
+                            </div>
+                                                
+                            <!-- 分页 -->
+                            <nav class="mt-3">
+                                <ul class="pagination justify-content-center">
+                                    <!-- 上一页 -->
+                                    {% if order_page.has_previous %}
+                                    	<li class="page-item"><a class="page-link" href="?status={{ status }}&order_page={{ order_page.previous_page_number }}
+                                    	&target=order-management{% if search_order_no %}&order_no={{ search_order_no }}{% endif %} ">上一页</a></li>
+                                    {% else %}
+                                        	<li class="page-item disabled"><a class="page-link" href="#">上一页</a></li>
+                                    {% endif %} 
+                                
+                                    <!-- 页码 -->
+                                {% for num in order_page.paginator.page_range %}
+                                    {% if order_page.number == num %}
+                                    	 <li class="page-item active"><a class="page-link" href="#">{{ num }}</a></li>
+                                    {% elif num > order_page.number|add:'-3' and num < order_page.number|add:'3' %}
+                                          <li class="page-item"><a class="page-link" href="?status={{ status }}&order_page={{ num }}
+                                          &target=order-management{% if search_order_no %}&order_no={{ search_order_no }}{% endif %}">{{ num }}</a></li>
+                                    {% endif %}
+                                {% endfor %}
+                                  
+                                <!-- 下一页 -->
+                                 {% if order_page.has_next %}
+                                      <li class="page-item"><a class="page-link" href="?status={{ status }}&order_page={{ order_page.next_page_number }}
+                                      &target=order-management{% if search_order_no %}&order_no={{ search_order_no }}{% endif %}">下一页</a></li>
+                                 {% else %} 
+                                     <li class="page-item disabled"><a class="page-link" href="#">下一页</a></li>
+                                 {% endif %} 
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- 添加用户模态框 -->
+            <div class="modal fade" id="UserModal" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="UserModalTitle">添加新用户</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body">
+                        <form id="addUserForm">
+                            <input type="hidden" id="userId" name="userId" >
+                          <div class="mb-3">
+                            <label for="username" class="form-label">用户名</label>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                          </div>
+                          <div class="mb-3">
+                            <label for="email" class="form-label">邮箱</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                          </div>
+                          <div class="mb-3">
+                            <label for="password" class="form-label">密码</label>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                          </div>
+                          <div class="mb-3">
+                            <label for="gender" class="form-label">性别</label>
+                            <select class="form-select" id="gender" name="gender">
+                              <option value="男">男</option>
+                              <option value="女">女</option>
+                              <option value="保密">保密</option>
+                            </select>
+                          </div>
+                          <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="isAdmin" name="isAdmin">
+                            <label class="form-check-label" for="isAdmin">超级用户</label>
+                          </div>
+                            <div class="modal-footer mt-3">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                            <button type="submit" class="btn btn-primary" id="submitAddUser">提交</button>
+                            </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              
+            <!-- 添加颜色模态框 -->
+            <div class="modal fade" id="ColorModal" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="ColorModalTitle">添加新颜色</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                  </div>
+                  <div class="modal-body">
+                    <form id="addColorForm">
+                      <input type="hidden" id="colorId" name="colorId">
+                      
+                      <div class="mb-3">
+                        <label for="colorName" class="form-label">颜色名称</label>
+                        <input type="text" class="form-control" id="colorName" name="colorName" placeholder="请输入颜色名称" required>
+                      </div>
+                      
+                      <div class="modal-footer mt-3">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                        <button type="submit" class="btn btn-primary" id="submitAddColor">提交</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+        
+            <!-- 添加类型模态框 -->
+            <div class="modal fade" id="CategoryModal" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="CategoryModalTitle">添加新类型</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                  </div>
+                  <div class="modal-body">
+                    <form id="categoryForm">
+                      <input type="hidden" id="categoryId" name="categoryId">
+                      
+                      <div class="mb-3">
+                        <label for="categoryName" class="form-label">类型名称</label>
+                        <input type="text" class="form-control" id="categoryName" name="categoryName" placeholder="请输入类型名称" required>
+                      </div>
+                      
+                      <div class="modal-footer mt-3">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                        <button type="submit" class="btn btn-primary" id="submitAddColor">提交</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+    
+            <!-- 添加品牌模态框 -->
+            <div class="modal fade" id="BrandModal" tabindex="-1" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title" id="BrandModalTitle">添加新品牌</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                  </div>
+                  <div class="modal-body">
+                    <form id="brandForm">
+                      <input type="hidden" id="brandId" name="brandId">
+                      
+                      <div class="mb-3">
+                        <label for="brandName" class="form-label">品牌名称</label>
+                        <input type="text" class="form-control" id="brandName" name="brandName" placeholder="请输入品牌名称" required>
+                      </div>
+                      
+                      <div class="modal-footer mt-3">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                        <button type="submit" class="btn btn-primary" id="submitAddColor">提交</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </div>
+    </div>    
+
+    <script src="{% static '/dist/js/bootstrap.bundle.min.js' %}" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{% static 'user/js/common.js' %}"></script>
+    <script src="{% static 'admin/js/admin.js' %}"></script>
+</body>
+</html>
+    

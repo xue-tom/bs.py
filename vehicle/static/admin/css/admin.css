@@ -1,0 +1,241 @@
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding-top: 70px; /* 为固定头部留出空间 */
+    background-color: #f8f9fa;
+}
+
+/* 顶部导航栏 */
+.container-content {
+    background-color: rgb(151, 13, 96);
+    color: white;
+    padding: 12px 0;
+    font-size: 20px;
+}
+
+.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.nav-link:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* 主要内容区 */
+.main-content {
+    margin-top: 20px;
+    min-height: calc(100vh - 150px);
+}
+
+/* 侧边栏 */
+
+.submenu-link {
+   font-size: 14px; /* 字体稍小*/
+    line-height: 1.4;
+}
+
+/* 固定侧边栏 */
+.sidebar {
+    position: fixed;
+    top: 60px;               /* 和头部高度一致 */
+    left: 0;
+    bottom: 0;
+    width: 150px;
+    background-color: rgb(151, 13, 96);
+    color: white;
+    overflow-y: auto;        /* 如果菜单太长可以滚动 */
+}
+
+.sidebar-menu {
+    padding: 0 15px;
+}
+
+.menu-item {
+    margin-bottom: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.menu-link {
+    display: block;
+    color: #f8f9fa;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* 子菜单图标 */
+.submenu-toggle .bi-chevron-down {
+    position: absolute;
+    right: 15px;
+    transition: transform 0.3s ease;
+}
+
+.submenu-toggle.collapsed .bi-chevron-down {
+    transform: rotate(-90deg);
+}
+
+.submenu.collapsed {
+    display: none;
+}
+.menu-link:hover {
+    color: white;
+    background-color: #495057;
+}
+
+.menu-item.active .menu-link {
+    background-color: #0ab373;
+    color: white;
+}
+
+/* 子菜单样式 */
+.submenu {
+    padding-left: 30px;
+    display: none;
+}
+
+.menu-item.has-submenu.active .submenu {
+    display: block;
+}
+
+.submenu-item {
+    margin-bottom: 3px;
+}
+
+.submenu-link {
+    display: block;
+    color: #f8f9fa;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.submenu-link:hover {
+    color: white;
+    background-color: #495057;
+}
+
+.submenu-item.active .submenu-link {
+    background-color: rgba(243, 204, 165, 0.61);
+    color: white;
+}
+
+/* 内容区域 */
+.content-area {
+    margin-left: 257px;      /* 必须和侧边栏宽度一致 */
+    padding: 20px;
+}
+
+.management-module {
+    display: none; /* 默认隐藏所有模块 */
+}
+
+.management-module.active {
+    display: block;  /* 只有带 active 的模块才显示 */
+}
+
+.module-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.module-header h3 {
+    color: #cd18a9;
+    font-weight: bold;
+}
+
+.filter-group {
+    display: flex;
+    gap: 10px;
+}
+
+/* 表格样式 */
+.car-thumb {
+    width: 60px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.color-preview {
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(10, 179, 115, 0.1);
+}
+
+/* 页脚 */
+.footer {
+    margin-top: 40px;
+}
+
+.color {
+    background-color: rgba(145, 20, 72,1);
+    color: white;
+    padding: 20px 0;
+    font-size: 15px;
+}
+
+.color a {
+    color: aliceblue;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .sidebar {
+        min-height: auto;
+        margin-bottom: 20px;
+    }
+
+    .module-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .module-header button, .module-header .filter-group {
+        margin-top: 10px;
+        width: 100%;
+    }
+
+    .filter-group {
+        flex-direction: column;
+    }
+}
+
+/* 清除所有a标签的下划线 */
+#add-car-btn a,
+#add-car-btn a:hover{
+    text-decoration: none; /* 去掉下划线 */
+    color: inherit; /* 继承按钮颜色 */
+}

@@ -1,0 +1,70 @@
+/* 收藏页面样式 */
+.favorite-container {
+    margin: 50px auto;
+    max-width: 1200px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.favorite-breadcrumb {
+    background: linear-gradient(90deg, #af057a 0%, #0bd533 100%);
+    color: white;
+    padding: 5px 10px;
+    font-size: 1.2rem;
+}
+
+.favorite-breadcrumb span {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.empty-favorite {
+    text-align: center;
+    padding: 80px 20px;
+    background: white;
+    border-radius: 8px;
+}
+
+.empty-favorite i {
+    font-size: 5rem;
+    color: #ed21dc;
+    margin-bottom: 20px;
+}
+
+.empty-favorite p {
+    font-size: 1.2rem;
+    color: #912d8c;
+    margin-bottom: 20px;
+}
+
+.continue-shopping {
+    display: inline-block;
+    background-color: rgba(237, 125, 78, 0.85);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.continue-shopping:hover {
+    background-color: #a5e425;
+    color: white;
+    text-decoration: none;
+}
+
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.pagination .page-link {
+    color: #cd18a9;
+    border: 1px solid #dee2e6;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #cd18a9;
+    border-color: #cd18a9;
+    color: white;
+}

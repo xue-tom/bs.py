@@ -1,0 +1,146 @@
+/* 购物车样式 */
+.cart-container {
+    margin: 50px auto; /* 上下50px，左右自动居中 */
+    align-items: center; /* 内部元素水平居中 */
+}
+
+.cart-breadcrumb {
+    background-color: #28a745;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 8px 8px 0 0;
+    font-size: 18px;
+    text-align: center; /* 添加居中文本 */
+}
+
+/*<span>加阴影*/
+.cart-breadcrumb span {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.cart-header {
+    background-color: #f1b543;
+    color: white;
+    padding: 12px 20px;
+    font-weight: bold;
+}
+
+/*购物车项目底部添加一条浅边框线*/
+.cart-item {
+    border-bottom: 1px solid rgba(173, 175, 175, 0.9);
+    padding: 15px 0;
+    align-items: center;
+}
+
+.cart-item img {
+    width: 100px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    width: 120px;
+}
+
+.quantity-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #f3e7e7;
+    background-color: #fbf8fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quantity-btn:hover {
+    background-color: #e9ecef;
+}
+
+.quantity-input {
+    width: 40px;
+    height: 30px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-left: none;
+    border-right: none;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #bb2d3b;
+}
+
+.cart-summary {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 50px 0;
+    color: #6c757d;
+}
+
+.empty-cart i {
+    font-size: 60px;
+    margin-bottom: 20px;
+    color: #adb5bd;
+}
+
+.total-price {
+    color: #dc3545;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.checkout-btn {
+    background-color: #fd7e14;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.checkout-btn:hover {
+    background-color: #e67200;
+}
+
+.continue-shopping {
+    color: #28a745;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.continue-shopping:hover {
+    color: #218838;
+    text-decoration: underline;
+}
+
+/* 清除所有a标签的下划线 */
+a {
+    text-decoration: none;
+}
+
+/* 鼠标悬停时也不显示下划线 */
+a:hover {
+    text-decoration: none;
+}

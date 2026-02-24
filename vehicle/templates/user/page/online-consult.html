@@ -1,0 +1,25 @@
+{% extends 'user/page/index.html' %}
+{% load static %}
+{% block title %}在线咨询{% endblock %}
+{% block css %}
+     <link href="{% static 'user/css/online_consul.css' %}" rel="stylesheet"> 
+{% endblock %}
+{% block content %}
+
+<div class="chat-container">
+    <div class="chat-title">在线咨询</div>
+
+    <div id="chat-box"></div>
+
+    <div class="send-box">
+        <input type="text" id="content" placeholder="请输入咨询内容">
+        <button onclick="sendMessage()">发送</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'user/js/online-consult.js' %}"></script>
+{% endblock %}
+
+

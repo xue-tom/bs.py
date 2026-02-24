@@ -1,0 +1,345 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding-top: 70px; /* 为固定头部留出空间 */
+}
+
+/* 顶部导航栏背景 */
+.container-content{
+    background-color: #1E3A5F;
+    color: white;
+    padding: 10px 0;
+    font-size: 18px;
+}
+
+.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* 导航链接样式 */
+.nav-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    padding: 8px 12px !important;
+}
+
+.nav-link:hover {
+    background-color: #1c5d99;
+    color: #ffffff;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.logo-text {
+    font-size: 1.3rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+/*--轮播图样式--*/
+.carousel-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.carousel-caption{
+    left: 7%;
+    right: auto;
+    bottom: 15%;
+}
+
+.lun-img{
+    filter: brightness(0.6);
+    height: 320px;
+    object-fit:cover;
+}
+
+.fw-bold{
+  font-size: 2.2rem;
+  text-shadow: 2px 2px 8px #222;
+}
+
+.pp{
+  font-size: 1.1rem;
+  text-shadow: 1px 1px 6px #222;
+}
+
+.j-top{
+    background-color: #111;
+    border-radius: 24px;
+    width: 35px;
+    height: 35px;
+}
+
+/* 搜索栏样式 */
+.search-container {
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+/* 汽车推荐模块 - 核心优化样式 */
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title h3 {
+    display: inline-block;
+    position: relative;
+    font-weight: bold;
+    padding-bottom: 8px;
+    font-size: 1.5rem;
+}
+
+/* 标题颜色改为紫色，与示例图一致 */
+.text-purple {
+    color: #cd18a9;
+}
+
+/* 约束整个汽车推荐区域的最大宽度，实现两边留白 */
+.cars-container {
+    max-width: 1200px; /* 控制整体宽度 */
+    padding: 0 15px;
+}
+
+/* 汽车卡片样式优化 */
+.car-item {
+    padding: 0 10px; /* 增加卡片之间的间距 */
+}
+
+.card {
+    border: 1px solid #e0e0e0; /* 增加边框，与示例图一致 */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 图片放大效果 */
+.card img {
+    transition: transform 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+.rei-img{
+    height: 180px; /* 适当增加图片高度 */
+    object-fit: cover;
+    width: 100%;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.card-body {
+    padding: 15px;
+}
+
+.card-body p {
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+.card-body h5 {
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+/* 页脚配色 */
+.color{
+    background-color: #18304E;
+    color: rgba(255,255,255,0.9);
+    padding: 30px 0 20px;
+    font-size: 14px;
+    margin-top: 40px;
+}
+
+.color h4{
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 18px;
+    color: white;
+    letter-spacing: 0.5px;
+}
+
+.color a {
+    color: #d1d1d1;
+    font-size: 1.5rem;
+    margin: 0 8px;
+    transition: color 0.3s ease;
+}
+
+.color a:hover {
+    color: #1c5d99;
+}
+
+.color p {
+    margin-bottom: 8px;
+}
+
+/* 响应式调整 */
+@media (max-width: 1200px) {
+    .cars-container {
+        max-width: 960px;
+    }
+}
+
+@media (max-width: 992px) {
+    .lun-img {
+        height: 280px;
+    }
+
+    .fw-bold {
+        font-size: 1.8rem;
+    }
+
+    .pp {
+        font-size: 1rem;
+    }
+
+    .logo-text {
+        font-size: 1.1rem;
+    }
+
+    .nav-link {
+        font-size: 0.9rem;
+        padding: 6px 8px !important;
+    }
+
+    .rei-img {
+        height: 160px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 60px;
+    }
+
+    .lun-img {
+        height: 220px;
+    }
+
+    .carousel-caption {
+        bottom: 10%;
+        left: 5%;
+    }
+
+    .fw-bold {
+        font-size: 1.5rem;
+    }
+
+    .pp {
+        font-size: 0.9rem;
+    }
+
+    .rei-img {
+        height: 140px;
+    }
+
+    .car-item {
+        width: 50%;
+    }
+}
+
+@media (max-width: 576px) {
+    .car-item {
+        width: 100%;
+    }
+
+    .rei-img {
+        height: 180px;
+    }
+}
+
+.list-container {
+  max-width: 1000px;
+}
+
+.car-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  transition: background 0.3s;
+}
+
+.car-row:hover {
+  background: #fafafa;
+}
+
+.rank {
+  width: 40px;
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.2rem;
+  color: #cd18a9;
+}
+
+.car-img img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.car-img {
+  margin-right: 15px;
+}
+
+.car-info {
+  flex: 1;
+}
+
+.car-info h5 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 0 0 5px 0;
+}
+
+.year {
+  color: #666;
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+}
+
+.price-range {
+  color: #e53935;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.car-actions {
+  text-align: right;
+}
+
+.car-actions .real-price {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #1e3a5f;
+}
+.title-rank {
+    color: #f39c12; /* 金色 */
+    font-weight: bold;
+}
+
+.title-rank i {
+    color: #e67e22; /* 图标橙色 */
+    margin-right: 5px;
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>后台管理 - 汽车交易系统</title>
+    {% load static %}
+    <link href="{% static 'admin/css/admin.css' %}" rel="stylesheet">
+    <link href="{% static 'dist/css/bootstrap.min.css' %}" rel="stylesheet" crossorigin="anonymous">
+    <link href="{% static 'icons/font/bootstrap-icons.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/online-consult.css' %}" rel="stylesheet">
+</head>
+<body>
+<!-- 顶部导航栏 -->
+<div class="container-fluid fixed-header">
+    <div class="container-content">
+        <div class="row">
+            <div class="col-md-3 offset-1 col-sm-1 logo-text">汽车交易系统 - 后台管理</div>
+            <div class="col-md-1 offset-6 col-sm-1"><a href="{% url 'to_index' %}" class="nav-link">返回首页</a></div>
+            <div class="col-md-1 col-sm-1"><a href="{% url 'user_logout' %}" class="nav-link">退出登录</a></div>
+        </div>
+    </div>
+</div>
+
+<!-- 主要内容区 -->
+<div class="container-fluid main-content">
+    <div class="row">
+        <!-- 侧边栏导航 -->
+        <div class="col-md-2 sidebar">
+                <div class="sidebar-menu mt-4">
+                    <ul class="list-unstyled">
+                        <!-- 首页 -->
+                        <li class="menu-item" data-target="home-dashboard">
+                            <a href="/vehicle/admin/index/?target=home-dashboard" class="menu-link">
+                                <i class="bi bi-house-fill me-2"></i>首页
+                            </a>
+                        </li>
+
+                        <!-- 用户管理 -->
+                        <li class="menu-item has-submenu" data-target="user-management-group">
+                            <a href="/vehicle/admin/index/?target=user-management" class="menu-link submenu-toggle">
+                                <i class="bi bi-people-fill me-2"></i>用户管理
+                                <i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item" data-target="user-management">
+                                    <a href="/vehicle/admin/index/?target=user-management" class="submenu-link">用户信息</a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <!-- 汽车信息管理 -->
+                        <li class="menu-item has-submenu" data-target="car-info-group">
+                            <a href="/vehicle/admin/index/?target=car-info-management" class="menu-link submenu-toggle">
+                                <i class="bi bi-car-front-fill me-2"></i>汽车信息管理
+                                <i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item" data-target="car-info-management">
+                                    <a href="/vehicle/admin/index/?target=car-info-management" class="submenu-link">汽车信息</a>
+                                </li>
+                                <li class="submenu-item" data-target="car-color-management">
+                                    <a href="/vehicle/admin/index/?target=car-color-management" class="submenu-link">汽车颜色</a>
+                                </li>
+                                <li class="submenu-item" data-target="car-type-management">
+                                    <a href="/vehicle/admin/index/?target=car-type-management" class="submenu-link">汽车类型</a>
+                                </li>
+                                <li class="submenu-item" data-target="car-brand-management">
+                                    <a href="/vehicle/admin/index/?target=car-brand-management" class="submenu-link">汽车品牌</a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <!-- 留言咨询管理-->
+                        <li class="menu-item has-submenu active" data-target="user-consultation-group">
+                            <a href="/vehicle/admin/index/?target=user-consultation" class="menu-link submenu-toggle">
+                                <i class="bi bi-chat-left-heart-fill me-2"></i>留言咨询管理
+                                <i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item" data-target="user-consultation">
+                                    <a href="/vehicle/admin/index/?target=user-consultation" class="submenu-link">用户咨询</a>
+                                </li>
+                                <li class="submenu-item active" data-target="online-consultation">
+                                    <a href="/vehicle/admin/index/?target=online-consultation" class="submenu-link">在线咨询</a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <!-- 订单管理 -->
+                        <li class="menu-item has-submenu" data-target="order-management-group">
+                                <a href="/vehicle/admin/index/?target=order-management" class="menu-link submenu-toggle">
+                                    <i class="bi bi-bag-check-fill me-2"></i>订单管理
+                                    <i class="bi bi-chevron-down ms-auto"></i>
+                                </a>
+                                <ul class="submenu">
+                                    <li class="submenu-item" data-target="order-management">
+                                        <a href="/vehicle/admin/index/?target=order-management" class="submenu-link">订单信息</a>
+                                    </li>
+                                </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+    
+        <!-- 管理内容区 - 在线咨询 -->
+        <div class="col-md-10 content-area">
+            <div class="user-list">
+                <h3>在线咨询用户</h3>
+                <div id="user-list"></div>
+            </div>
+            <div class="chat-area">
+                <h3 id="chat-title">请选择用户</h3>
+        
+                <div id="chat-box">
+                    <div class="empty">请选择左侧用户查看咨询内容</div>
+                </div>
+        
+                <div class="send-box">
+                    <input type="text" id="content" placeholder="请输入回复内容">
+                    <button onclick="sendMessage()">回复</button>
+                    <button class="clear-btn" onclick="clearMessages()">清空</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{% static '/dist/js/bootstrap.bundle.min.js' %}" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="{% static 'user/js/common.js' %}"></script>
+<script src="{% static 'admin/js/online-consult.js' %}"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汽车交易系统 - 登录</title>
+    <link rel="stylesheet" href="/../static/user/css/login_regist.css/">
+    {% load static %}
+</head>
+<body>
+<div style="background-image: url('/../static/user/img/login.jpg'); background-size: cover;
+width: 100vw; height: 100vh;display: flex; justify-content: center; align-items: center;">
+     <div class="container" >
+        <h2>汽车交易系统 - 登录</h2>
+        <form action="#" id="loginForm">
+            <div>
+                <input type="text" placeholder="请输入用户名" required name="uname" id="uname">
+                <span id="unamespan"></span>
+            </div>
+            <div>
+                <input type="password" placeholder="请输入密码" required name="upwd" id="upwd" maxlength="15" minlength="6">
+                <span id="upwdspan"></span>
+            </div>
+            <button type="button" id="bt-login">登录</button>
+            <div class="user-type-selector">
+                <span class="active" data-role="user">用户</span>
+                <span data-role="admin">管理员</span>
+            </div>
+        </form>
+         <a href="/vehicle/user/to_regist/">没有账号？立即注册</a>
+     </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="{% static 'user/js/common.js' %}"></script>
+<script>
+    // 用户类型选择功能   
+$(".user-type-selector span").click(function (){
+    // 移除所有选项的active类
+    $(".user-type-selector span").removeClass("active")
+    $(this).addClass("active")
+})    
+    
+$("#bt-login").click(function(){
+    // 清空错误提示
+    $("#unamespan, #upwdspan").text("").removeClass("msg-error");    
+    const uname = $("#uname").val().trim();
+    const upwd = $("#upwd").val().trim();
+    
+    //获取用户类型 data-role 的值
+    const userRole = $(".user-type-selector span.active").data("role")  
+    
+   // 验证用户名
+    if (!uname) {
+        $("#unamespan").text("用户名不能为空");
+        return;
+    }
+    if (!upwd) {
+        $("#upwdspan").text("密码不能为空");
+        return;
+    }
+    
+     // 根据用户类型选择不同的登录URL
+    let loginUrl = userRole === "admin" ? "/vehicle/admin/login/" : "/vehicle/user/login/"
+    
+    const login_data={
+        uname:uname,
+        upwd:upwd,
+        role:userRole
+    }
+    $.ajax({
+        url:loginUrl,
+        type:"POST",
+        data: login_data,
+        dataType:"json",    //期望 JSON 响应
+        success: function(response) {
+            if(response.success) {
+               window.location.href = response.index_url ;
+            } else {
+                alert(response.message);
+            }
+        },
+        error: function() {
+            alert("请求失败，请重试");
+        }
+    });
+})
+
+</script>
+
+</body>
+</html>

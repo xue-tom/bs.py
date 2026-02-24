@@ -1,0 +1,175 @@
+{% extends 'user/page/index.html' %}
+{% load static %}
+{% block title %}订单详情{% endblock %}
+{% block css %}
+    <link href="{% static '/user/css/order.css' %}" rel="stylesheet">
+{% endblock %}
+{% block content %}
+
+<!-- 轮播图展示区域 -->
+<div class="container-fluid d-flex justify-content-center mt-1 ">
+    <!--data-bs-ride="carousel" 启动自动播放；data-bs-interval 设置间隔（毫秒）；data-bs-pause="hover" 在悬停时暂停-->
+  <div id="carCarousel" class="carousel slide w-100" data-bs-ride="carousel" data-bs-interval="2000" data-bs-pause="hover">
+    <!-- 指示点 -->
+    <div class="carousel-indicators mb-0">
+      <button type="button" data-bs-target="#carCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1" style="background: #18e3bd;"></button>
+      <button type="button" data-bs-target="#carCarousel" data-bs-slide-to="1" aria-label="Slide 2" style="background: #18e3bd;"></button>
+      <button type="button" data-bs-target="#carCarousel" data-bs-slide-to="2" aria-label="Slide 3" style="background:  #18e3bd;"></button>
+    </div>
+    <div class="carousel-inner rounded-1 ">
+      <!-- 第一张轮播图 -->
+      <div class="carousel-item active position-relative">
+        <img src="/static/user/img/header/bao.jpg" class="d-block w-100 lun-img"  alt="Dream Car">
+        <div class="carousel-caption text-start" >
+          <h1 class="fw-bold" >发现你的梦想之车</h1>
+          <p class="mb-3 pp">上千款精选车辆，透明价格</p>
+          <a href="{% url 'car_info' %}" class="btn btn-success btn-lg px-4 py-2 fw-bold">浏览车辆</a>
+        </div>
+      </div>
+      <!-- 第二张轮播图 -->
+      <div class="carousel-item position-relative">
+        <img src="/static/user/img/header/lanbojili.jpg" class="d-block w-100 lun-img" alt="Super Car">
+        <div class="carousel-caption text-start" >
+          <h1 class="fw-bold" >超级跑车系列</h1>
+          <p class="mb-3 pp" >
+            感受风的速度，体验极致驾驶乐趣
+          </p>
+          <a href="{% url 'car_info' %}" class="btn btn-success btn-lg px-4 py-2 fw-bold">浏览车辆</a>
+        </div>
+      </div>
+     <!-- 第三张轮播图 -->
+         <div class="carousel-item position-relative">
+        <img src="/static/user/img/header/alphard1.jpg" class="d-block w-100 lun-img" alt="Super Car">
+        <div class="carousel-caption text-start" >
+          <h1 class="fw-bold" >商务车系列</h1>
+          <p class="mb-3 pp" >
+            智能科技，舒适驾驶
+          </p>
+          <a href="{% url 'car_info' %}" class="btn btn-success btn-lg px-4 py-2 fw-bold">浏览车辆</a>
+        </div>
+      </div>
+    </div>
+    <!-- 左右切换箭头 -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#carCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon j-top" aria-hidden="true"></span>
+      <span class="visually-hidden">上一张</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon j-top" aria-hidden="true"></span>
+      <span class="visually-hidden">下一张</span>
+    </button>
+  </div>
+</div>
+
+<!-- 主要内容区 -->
+<div class="container-fluid">
+    <div class="row mt-3">
+        <div class="col-md-10 offset-1">
+            <!-- 页面标题 -->
+            <div class="order-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>ORDER /DETAIL 订单详情</div>
+                    <div>
+                        <a href="{% url 'to_order' %}" class="text-white me-3"><i class="bi bi-arrow-left"></i> 回到我的订单</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-3">
+                <div class="card-body">
+                    <!-- 订单基本信息 -->
+                    <h5 class="mb-3">订单信息</h5>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>订单编号</th>
+                            <td>{{ order.order_no }}</td>
+                            <th>下单时间</th>
+                            <td>{{ order.create_time|date:"Y-m-d H:i:s" }}</td>
+                        </tr>
+                        <tr>
+                            <th>订单状态</th>
+                            <td>
+                               {% if order.status == 'unpaid' %}
+                                    <span class="badge bg-info">待支付</span>
+                                {% elif order.status == 'paid' %}
+                                    <span class="badge bg-success">已支付</span>
+                                {% elif order.status == 'completed' %}
+                                    <span class="badge bg-warning">已完成</span>
+                                {% elif order.status == 'refunded' %}
+                                    <span class="badge bg-secondary">已退款</span>
+                                {% elif order.status == 'cancelled' %}
+                                    <span class="badge bg-danger">已取消</span>
+                               {% endif %}
+                            </td>
+                            <th>总金额</th>
+                            <td>¥{{ order.total_price }}</td>
+                        </tr>
+                    </table>
+
+                    <!-- 用户信息 -->
+                    <h5 class="mt-4 mb-3">用户信息</h5>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>用户ID</th>
+                            <td>{{ order.userid }}</td>
+                            <th>用户名</th>
+                            <td>{{ user.uname }}</td>
+                        </tr>
+                        <tr>
+                            <th>收货人</th>
+                            <td>{{ order.receiver_name }}</td>
+                            <th>联系电话</th>
+                            <td>{{ order.receiver_phone }}</td>
+                        </tr>
+                        <tr>
+                            <th>收货地址</th>
+                            <td colspan="3">{{ order.receiver_address }}</td>
+                        </tr>
+                    </table>
+
+                    <!-- 商品列表 -->
+                    <h5 class="mt-4 mb-3">商品信息</h5>
+                    <table class="table table-hover">
+                        <thead class="table-danger">
+                            <tr>
+                                <th>汽车图片</th>
+                                <th>汽车名称</th>
+                                <th>单价</th>
+                                <th>数量</th>
+                                <th>小计</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for item in order_items %}
+                            <tr>
+                                <td><img src="{{ item.car_image }}" style="width:80px; height:60px;"></td>
+                                <td>{{ item.car_name }}</td>
+                                <td>¥{{ item.price }}</td>
+                                <td>{{ item.buynumber }}</td>
+                                <td>¥{{ item.total_price }}</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+
+                    <!-- 操作按钮 -->
+                    <div class="mt-4 d-flex justify-content-end align-items-center gap-3">
+                        {% if order.status == 'paid' %}
+                            <button class="btn btn-warning" onclick="order_refund({{ order.id }})" >进行退款</button>
+                        {% endif %}
+                        {% if order.status == 'unpaid' %}
+                            <button class="btn btn-danger" onclick="order_cancel({{ order.id }})">取消订单</button>
+                        {% endif %}
+                            <a href="/vehicle/user/to_order/" class="btn btn-secondary">返回</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'user/js/user-order-detail.js' %}"></script>
+{% endblock %}

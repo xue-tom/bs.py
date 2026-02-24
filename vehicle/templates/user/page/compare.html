@@ -1,0 +1,152 @@
+{% extends 'user/page/index.html' %}
+{% load static %}
+{% block title %}车辆对比{% endblock %}
+{% block css %}
+    <link href="{% static 'user/css/compare.css' %}" rel="stylesheet">
+{% endblock %}
+{% block content %}
+    
+<!-- 对比内容区域 -->
+<div class="compare-container container-fluid">
+        <div class="compare-header">
+            <h2>汽车对比 <span class="badge bg-primary compare-badge">{{ cars|length }}</span></h2>
+            <div>
+                <button class="btn btn-sm btn-outline-secondary me-2" onclick="window.location.href='{% url 'car_info' %}'">
+                    <i class="bi bi-plus-circle"></i> 添加更多车型
+                </button>
+                <button class="btn btn-sm btn-danger" onclick="clearCompareList()">
+                    <i class="bi bi-trash"></i> 清空对比
+                </button>
+            </div>
+        </div>
+
+        <table class="compare-table table-hover">
+            <thead>
+                    <tr>
+                        <th>参数</th>
+                        {% for car in cars %}
+                        <th>
+                            <div class="car-info">
+                                <img src="{{ car.image }}" alt="{{ car.car_name }}" class="car-img">
+                                <div>
+                                    <div class="car-name">{{ car.car_name }}</div>
+                                    <div class="car-price text-danger">¥{{ car.price }}</div>
+                                </div>
+                                <button class="btn-close" onclick="removeFromCompare({{ car.id }})">
+                                    <i class="bi bi-x"></i>
+                                </button>
+                            </div>
+                        </th>
+                        {% endfor %}
+                    </tr>
+            </thead>
+            <tbody>
+                       <!-- 基本信息 -->
+                    <tr>
+                        <td class="param-category">基本信息</td>
+                        {% for car in cars %}
+                        <td></td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td>品牌</td>
+                        {% for car in cars %}
+                        <td>{{ car.brand }}</td>
+                        {% endfor %}
+                    </tr>
+              <tr>
+                        <td>车型</td>
+                        {% for car in cars %}
+                        <td>{{ car.category }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td>年款</td>
+                        {% for car in cars %}
+                        <td>{{ car.release_year }}款</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td>颜色</td>
+                        {% for car in cars %}
+                        <td>{{ car.color }}</td>
+                        {% endfor %}
+                    </tr>
+            
+                    <!-- 价格信息 -->
+                    <tr>
+                        <td class="param-category">价格信息</td>
+                        {% for car in cars %}
+                        <td></td>
+                        {% endfor %}
+                    </tr>
+                     <tr>
+                        <td>售价</td>
+                        {% for car in cars %}
+                        <td class="price-cell {% if car.price == min_price %}text-success best-value{% elif car.price == max_price %}text-danger{% endif %}">
+                            ¥{{ car.price }}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    <!-- 配置信息 -->
+                    <tr>
+                        <td class="param-category">配置信息</td>
+                        {% for car in cars %}
+                        <td></td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td>发动机排量</td>
+                        {% for car in cars %}
+                        <td>{{ car.engine_displacement }}T</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td>变速箱</td>
+                        {% for car in cars %}
+                        <td>{{ car.transmission_type }}</td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td>座位数</td>
+                        {% for car in cars %}
+                        <td>{{ car.seat }}座</td>
+                        {% endfor %}
+                    </tr>
+                    
+                    <!-- 性能信息 -->
+                    <tr>
+                        <td class="param-category">性能信息</td>
+                        {% for car in cars %}
+                        <td></td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td>百公里加速</td>
+                        {% for car in cars %}
+                        <td {% if car.breaking100_seconds == min_acceleration %}class="text-success best-value"{% endif %}>
+                            {{ car.breaking100_seconds }}秒
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        <td>操作</td>
+                        {% for car in cars %}
+                        <td>
+                            <a href="{% url 'to_detail' car.id %}" class="btn btn-sm btn-outline-primary me-2">
+                                <i class="bi bi-eye"></i> 查看详情
+                            </a>
+                            <a  class="btn btn-sm btn-success" onclick="addToCart({{ car.id }})">
+                                <i class="bi bi-cart-plus"></i> 加入购物车
+                            </a>
+                        </td>
+                        {% endfor %}
+                    </tr>
+            </tbody>
+        </table>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{% static '/user/js/compare.js' %}"></script>
+{% endblock %}

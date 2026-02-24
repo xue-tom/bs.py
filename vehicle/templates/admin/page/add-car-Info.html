@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>后台管理 - 汽车交易系统</title>
+    {% load static %}
+    <link href="{% static 'admin/css/admin.css' %}" rel="stylesheet">
+    <link href="{% static 'dist/css/bootstrap.min.css' %}" rel="stylesheet" crossorigin="anonymous">
+    <link href="{% static 'icons/font/bootstrap-icons.css' %}" rel="stylesheet">
+</head>
+<body>
+<!-- 顶部导航栏 -->
+<div class="container-fluid fixed-header">
+    <div class="container-content">
+        <div class="row">
+            <div class="col-md-3 offset-1 col-sm-1 logo-text">汽车交易系统 - 后台管理</div>
+            <div class="col-md-1 offset-6 col-sm-1"><a href="{% url 'to_index' %}" class="nav-link">返回首页</a></div>
+            <div class="col-md-1 col-sm-1"><a href="{% url 'user_logout' %}" class="nav-link">退出登录</a></div>
+        </div>
+    </div>
+</div>
+
+<!-- 主要内容区 -->
+<div class="container-fluid main-content">
+    <div class="row">
+        <!-- 侧边栏导航 -->
+        <div class="col-md-2 sidebar">
+                <div class="sidebar-menu mt-4">
+                    <ul class="list-unstyled">
+                        <!-- 首页 -->
+                        <li class="menu-item" data-target="home-dashboard">
+                            <a href="/vehicle/admin/index/?target=home-dashboard" class="menu-link">
+                                <i class="bi bi-house-fill me-2"></i>首页
+                            </a>
+                        </li>
+
+                        <!-- 用户管理 -->
+                        <li class="menu-item has-submenu" data-target="user-management-group">
+                            <a href="/vehicle/admin/index/?target=user-management" class="menu-link submenu-toggle">
+                                <i class="bi bi-people-fill me-2"></i>用户管理
+                                <i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item" data-target="user-management">
+                                    <a href="/vehicle/admin/index/?target=user-management" class="submenu-link">用户信息</a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <!-- 汽车信息管理 -->
+                        <li class="menu-item has-submenu active" data-target="car-info-group">
+                            <a href="/vehicle/admin/index/?target=car-info-management" class="menu-link submenu-toggle">
+                                <i class="bi bi-car-front-fill me-2"></i>汽车信息管理
+                                <i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item active" data-target="car-info-management">
+                                    <a href="/vehicle/admin/index/?target=car-info-management" class="submenu-link">汽车信息</a>
+                                </li>
+                                <li class="submenu-item" data-target="car-color-management">
+                                    <a href="/vehicle/admin/index/?target=car-color-management" class="submenu-link">汽车颜色</a>
+                                </li>
+                                <li class="submenu-item" data-target="car-type-management">
+                                    <a href="/vehicle/admin/index/?target=car-type-management" class="submenu-link">汽车类型</a>
+                                </li>
+                                <li class="submenu-item" data-target="car-brand-management">
+                                    <a href="/vehicle/admin/index/?target=car-brand-management" class="submenu-link">汽车品牌</a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <!-- 留言咨询管理-->
+                        <li class="menu-item has-submenu" data-target="user-consultation-group">
+                            <a href="/vehicle/admin/index/?target=user-consultation" class="menu-link submenu-toggle">
+                                <i class="bi bi-chat-left-heart-fill me-2"></i>留言咨询管理
+                                <i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item" data-target="user-consultation">
+                                    <a href="/vehicle/admin/index/?target=user-consultation" class="submenu-link">用户咨询</a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <!-- 订单管理 -->
+                        <li class="menu-item has-submenu" data-target="order-management-group">
+                                <a href="/vehicle/admin/index/?target=order-management" class="menu-link submenu-toggle">
+                                    <i class="bi bi-bag-check-fill me-2"></i>订单管理
+                                    <i class="bi bi-chevron-down ms-auto"></i>
+                                </a>
+                                <ul class="submenu">
+                                    <li class="submenu-item" data-target="order-management">
+                                        <a href="/vehicle/admin/index/?target=order-management" class="submenu-link">订单信息</a>
+                                    </li>
+                                </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+    
+        <!-- 管理内容区 - 添加汽车信息表单 -->
+        <div class="col-md-10 content-area">
+            <div class="module-header">
+                <h3>{% if car_info %}编辑汽车信息{% else %} 添加汽车信息{% endif %}</h3>
+                <a href="/vehicle/admin/index/?target=car-info-management" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>返回列表
+                </a>
+            </div>
+        <!-- 隐藏字段存储汽车ID -->
+        <input type="hidden" id="carID" value="{% if car_info %}{{ car_info.id }}{% endif %}">
+        
+            <div class="card mt-3">
+                <div class="card-body">
+                    <form id="addCarForm" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row">
+                            <!-- 左侧表单区域 -->
+                            <div class="col-md-6">
+                                <div class="mb-2">
+                                    <label for="carName" class="form-label">汽车名称 <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="carName" name="carName" required placeholder="汽车名称" 
+                                     value="{% if car_info %}{{ car_info.car_name }}{% endif %}">
+                                </div>
+                            
+                               <div class="mb-2">
+                                    <label for="engineType" class="form-label">发动机类型</label>
+                                    <input type="text" class="form-control" id="engineType" name="engineType" placeholder="如：2.0T "
+                                     value="{% if car_info %}{{ car_info.engine_displacement }}{% endif %}">
+                               </div>
+                            
+                                <div class="mb-2">
+                                    <label for="releaseYear" class="form-label">发布年份 <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" id="releaseYear" name="releaseYear" required min="2000" max="2025"
+                                     value="{% if car_info %}{{ car_info.release_year }}{% else %} 2024{% endif %}">
+                                </div>
+
+                                <div class="mb-2">
+                                    <label for="category" class="form-label">汽车类型 <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="category" name="category" required>
+                                        <option  value="{% if car_info %}{{ car_info.category }}{% endif %}">请选择汽车类型</option>
+                                        {% for ca in category %}
+                                        <option value="{{ ca.category }}" 
+                                        {% if car_info and car_info.category == ca.category %}selected{% endif %}>{{ ca.category }} </option>
+                                         {% endfor %}
+                                    </select>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label for="breaking100_seconds" class="form-label">速度破百米多少秒</label>
+                                    <input type="text" class="form-control" id="breaking100_seconds" name="breaking100_seconds" placeholder="破百米多少秒100m/s"
+                                    value="{% if car_info %}{{ car_info.breaking100_seconds }}{% endif %}">
+                               </div>
+                            
+                                <div class="mb-2">
+                                    <label for="price" class="form-label">汽车价格 (元) <span class="text-danger">*</span></label>
+                                    <input type="number" step="0.01" min="0" class="form-control" id="price" name="price" required placeholder="请输入汽车售价"
+                                    value="{% if car_info %}{{ car_info.price}}{% endif %}">
+                                </div>
+                                  <div class="mb-2">
+                                    <label for="description" class="form-label">汽车描述</label>
+                                    <textarea class="form-control" id="description" name="description" rows="2" placeholder="请输入汽车详细描述信息...">
+                                      {% if car_info %}{{ car_info.car_details }}{% endif %}
+                                    </textarea>
+                                </div>
+                            </div>
+
+                            <!-- 右侧表单区域 -->
+                            <div class="col-md-6">
+                                <div class="mb-2">
+                                    <label for="carColor" class="form-label">汽车颜色 <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="carColor" name="carColor" required>
+                                        <option value="">请选择汽车颜色</option>
+                                         {% for co in colors %}
+                                        <option value="{{ co.color }}"
+                                        {% if car_info and car_info.color == co.color %}selected{% endif %}>{{ co.color }}</option>
+                                         {% endfor %}
+                                    </select>
+                                </div>
+                            
+                                <div class="mb-2">
+                                    <label for="carBrand" class="form-label">汽车品牌 <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="carBrand" name="carBrand" required>
+                                        <option value="">请选择汽车品牌</option>
+                                       {% for br in brands %}
+                                        <option value="{{ br.brand }}"
+                                        {% if car_info and car_info.brand == br.brand %}selected{% endif %}>{{ br.brand }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            
+                                <div class="mb-2">
+                                    <label for="seat" class="form-label">座位</label>
+                                    <input type="text" class="form-control" id="seat" name="seat" placeholder="如：2座"
+                                    value="{% if car_info %}{{ car_info.seat }}{% endif %}">
+                                </div>
+
+                                <div class="mb-2">
+                                    <label for="transmission_type" class="form-label">换挡方式 <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="transmission_type" name="transmission_type"required>
+                                        <option value="">请选择换挡方式</option>
+                                            <option value="自动档"  {% if car_info and car_info.transmission_type == "自动档" %}selected{% endif %}>自动档</option>
+                                            <option value="手动档" {% if car_info and car_info.transmission_type == "手动档" %}selected{% endif %}>手动档</option>
+                                            <option value="手自一体" {% if car_info and car_info.transmission_type == "手自一体" %}selected{% endif %}>手自一体</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label for="carImage" class="form-label">汽车图片{% if not car_info %} <span class="text-danger">*</span>{% endif %}</label>
+                                    <input type="file" class="form-control" id="carImage" name="carImage" accept="image/*"{% if not car_info %} required{% endif %}>
+                                    <div class="form-text">请上传清晰的汽车图片，建议尺寸为800x500像素</div>
+                                </div>
+                            
+                            {% if car_info and car_info.image%}
+                            	<div class="mb-2">
+                                    <label class="form-label">当前汽车图片</label>
+                                    <div>
+                                        <img src="{{ car_info.image }}" alt="当前汽车图片" class="img-thumbnail" style="max-height: 200px;">
+                                    </div>
+                                    <div class="form-text">上传新图片将替换当前图片</div>
+                                </div>
+                            {% endif %} 
+                            
+                                <div class="modal-footer mt-8">
+                                    <a href="/vehicle/admin/index/?target=car-info-management" class="btn btn-secondary ">取消</a>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-save me-1"></i>{% if car_info %}更新{% else %}保存{% endif %}
+                                    </button>
+                               </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{% static '/dist/js/bootstrap.bundle.min.js' %}" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="{% static 'user/js/common.js' %}"></script>
+<script src="{% static 'admin/js/add-car-Info.js' %}"></script>
+</body>
+</html>
